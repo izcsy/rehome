@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReHome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, dignified, plain-spoken; written for an elderly resident first, a caseworker second.
+   IDEA: the luggage / parcel tag. Every belonging gets a tag the owner chooses: Keep, Later, New home, Recycle.
+   PICTURE: a top-down HDB floor plan whose door-to-kitchen path clears as decisions are made.
+   COLOUR and TYPE: deep teal field, kraft-paper tags, one coral accent; Atkinson Hyperlegible (made for low vision).
+   LAYOUT: app inside a phone on the left, demo notes on the right; console and shop are full-width work surfaces. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6F3,#0C1616);--card:light-dark(#FFFFFF,#142121);--ink:light-dark(#142120,#E7EEEC);
+--mute:light-dark(#566463,#9AAEAA);--line:light-dark(#DFE3DE,#243434);--soft:light-dark(#E9EFEC,#112020);
+--teal:#0F3D3E;--teal2:light-dark(#0F3D3E,#86CBC3);--kraft:light-dark(#EAD8B5,#3A3222);--kink:light-dark(#5A4320,#EAD8B5);
+--coral:#D9502C;--cink:light-dark(#B23D1B,#FF9374);
+--keep:#1E5C5D;--later:#B98A2E;--rehome:#D9502C;--recycle:#476778}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible","Noto Sans SC","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 4px;font-weight:700}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+/* header */
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:20}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:#fff;text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;color:#cfe3df;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#fff;color:var(--teal)}
+nav a:hover:not(.on){color:#fff;background:rgba(255,255,255,.1)}
+/* stage */
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:start}
+.notes{max-width:520px;padding-top:12px}
+.notes h1{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.notes p{font-size:17px}
+.notes ul{padding-left:20px;margin:0 0 20px}.notes li{margin-bottom:10px}
+.pill{display:inline-block;background:var(--kraft);color:var(--kink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.phone{width:390px;height:800px;border:12px solid #0A1D1E;border-radius:46px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 70px -30px rgba(15,61,62,.55)}
+.screen{flex:1;overflow-y:auto;padding:14px 18px 28px;font-size:17px}
+.phone.big .screen{font-size:20px}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;min-height:44px}
+.tbr{display:flex;gap:6px}
+.tb select,.sq{height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 10px;font-size:15px}
+.sq{min-width:48px;font-weight:700}.sq[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.back{border:0;background:none;padding:10px 0;font-weight:700;color:var(--teal2);min-height:44px}
+.hi{font-size:1.75em;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.goal h2{font-size:1.2em;margin-bottom:8px}
+.plan{width:100%;height:auto;display:block}
+.pp{margin:8px 0 0}
+.big-btn{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--coral);color:#fff;border:0;border-radius:18px;padding:18px;min-height:84px}
+.big-btn b{display:block;font-size:1.2em}.big-btn small{font-size:.85em;opacity:.92}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tiles button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:left;min-height:88px;display:flex;flex-direction:column;justify-content:space-between}
+.tiles b{font-size:1.5em;line-height:1}.tiles span{font-size:.82em;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:.9em}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ghost{border:2px solid var(--teal2);color:var(--teal2);background:none;border-radius:14px;padding:12px 16px;font-weight:700;min-height:52px}
+.wide{width:100%}
+.primary{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:700;min-height:56px;font-size:1em}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.88em;margin:10px 0}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2.5px dashed var(--teal2);border-radius:20px;padding:28px 16px;text-align:center;font-weight:700;cursor:pointer;background:var(--card);min-height:170px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.samples button{border:1px solid var(--line);background:var(--kraft);border-radius:14px;padding:6px 6px 8px;font-size:.78em;font-weight:700;color:var(--kink)}
+.samples svg{width:100%;height:auto;display:block}
+.hero-item{background:var(--kraft);border-radius:20px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.hero-item svg{width:62%;height:auto}.hero-item img{width:100%;height:100%;object-fit:cover}
+.q{font-size:1.45em;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;text-align:left;font-weight:700;min-height:60px;font-size:1em}
+.opt:hover{border-color:var(--teal2)}
+.prog{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85em;color:var(--mute);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--teal2)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:12px 0;min-height:44px;font-size:.9em}
+.tags{display:grid;gap:12px}
+.tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;padding:12px 16px 12px 40px;min-height:64px;color:#fff;background:var(--c);text-align:left;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);border-radius:0 10px 10px 0}
+.tag::before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg)}
+.tag b{font-size:1.08em}.tag small{opacity:.9;font-size:.82em}
+.sug{font-size:.8em;font-weight:700;color:var(--cink);margin:0 0 -6px 22px}
+textarea,input[type=text],input[type=email],input[type=tel]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.thumb{width:56px;height:56px;border-radius:12px;background:var(--kraft);flex:none;overflow:hidden;display:grid;place-items:center}
+.thumb svg{width:86%}.thumb img{width:100%;height:100%;object-fit:cover}
+.tchip{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.grow{flex:1}
+.mth{display:grid;gap:10px}
+.mth button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:left}
+.mth button.on{border-color:var(--teal2);background:var(--soft)}
+.mth b{display:block}.mth small{color:var(--mute);font-size:.85em}
+.tl{list-style:none;padding:0;margin:12px 0 0}
+.tl li{position:relative;padding:0 0 16px 30px;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:6px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.tl li::after{content:"";position:absolute;left:12px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.done{color:var(--ink)}.tl li.done::before{background:var(--teal2);border-color:var(--teal2)}
+.tl li.now{color:var(--ink);font-weight:700}.tl li.now::before{background:var(--coral);border-color:var(--coral)}
+.mem{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+.mem .thumb{width:72px;height:72px}
+.mem q{font-style:italic;display:block;margin:4px 0}
+/* console */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:20px 0 28px}
+.kpis div{background:var(--card);padding:14px 16px}
+.kpis b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.kpis span{font-size:14px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.sel td{background:var(--soft)}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--coral)}
+.flag{color:var(--cink);font-weight:700;font-size:13.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:28px}
+.panel h3{font-size:17px;margin:22px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:14px}
+.steps span{font-size:13px;font-weight:700;padding:6px 8px;border-top:4px solid var(--line);color:var(--mute)}
+.steps span.on{border-color:var(--teal2);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--teal)}
+.moodbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px}
+.moodbars i{display:block;border-radius:4px 4px 0 0;background:var(--teal2);min-height:4px}
+.moodbars i.low{background:var(--coral)}.moodbars i.none{background:var(--line);height:4px}
+.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.seg i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:8px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.consent{border-left:4px solid var(--teal2);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14.5px}
+.inline{display:flex;gap:8px}.inline input{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;transition:opacity .3s}
+/* shop */
+.shophero{background:var(--kraft);color:var(--kink)}
+.shophero h1{font-size:clamp(32px,4.4vw,52px);max-width:16ch;color:var(--ink)}
+.shophero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shelf div{background:var(--card);border-radius:14px;padding:6px}.shelf svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:20px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.prod .pic{background:var(--soft);aspect-ratio:1;display:grid;place-items:center}.prod .pic svg{width:66%}
+.prod .bd{padding:12px 14px 16px}
+.prod h3{font-size:17px;margin-bottom:4px}
+.price{font-weight:700;font-size:19px;white-space:nowrap}
+.ch{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute);white-space:nowrap}
+.drawer{position:fixed;inset:0;background:rgba(5,20,20,.45);z-index:40;display:flex;justify-content:flex-end}
+.drawer>div{background:var(--card);width:min(440px,100%);height:100%;overflow-y:auto;padding:24px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.pk div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pk b{font-size:24px;display:block;margin:6px 0}
+/* how */
+.how h1{font-size:clamp(34px,4.6vw,52px);max-width:22ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.facts div{border-top:4px solid var(--coral);padding-top:12px}
+.facts b{font-size:clamp(34px,4vw,48px);display:block;line-height:1}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pillars div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.pillars h3{font-size:22px;margin:8px 0}
+.pillars ul{padding-left:18px;margin:0}
+.tealband{background:var(--teal);color:#e9f2f0}
+.tealband h2{font-size:clamp(28px,3.4vw,40px);color:#fff}
+.tealband table{color:var(--ink)}
+.sdg{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sdg span{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-weight:700}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.stage{grid-template-columns:1fr;justify-items:center}.notes{max-width:640px}.shophero .wrap,.pillars,.pk{grid-template-columns:1fr}}
+@media(max-width:600px){.phone{width:100%;height:auto;border:0;border-radius:0;box-shadow:none;background:transparent}.screen{overflow:visible;padding:0}
+.appband{padding:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.facts{grid-template-columns:1fr}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.path-on{transition:stroke-dasharray .8s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="#app"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 13 15 3l12 10v14H3z" fill="#EAD8B5"/><circle cx="15" cy="13" r="2.6" fill="#0F3D3E"/><path d="M15 15.6V22" stroke="#D9502C" stroke-width="2.6" stroke-linecap="round"/></svg>ReHome</a>
+  <nav aria-label="Views"><a href="#app">Resident app</a><a href="#console">Caseworker console</a><a href="#shop">Thrift shop</a><a href="#how">How it works</a></nav>
+</div></header>
+
+<main>
+<section data-view="app" class="band appband" style="background:var(--soft)">
+  <div class="wrap stage">
+    <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
+    <div class="notes">
+      <span class="pill">Resident app · sample household</span>
+      <h1 style="margin-top:12px">One item at a time, at her own pace.</h1>
+      <p>Mdm Tan, 72, was referred by her caseworker. Between visits she uses ReHome to look at one belonging, answer three gentle questions and tag it herself. Nothing leaves the flat unless she chooses it.</p>
+      <ul>
+        <li><b>Look at one item</b> and upload a photo of anything. The recogniser runs on the device, so the photo is never uploaded.</li>
+        <li>The four tags never force a choice: <i>Decide later</i> is always a good answer.</li>
+        <li>Switch to 中文, Melayu or தமிழ், make the text bigger, or have questions read aloud.</li>
+        <li>Then open the <a href="#console">Caseworker console</a>: Mdm Tan's path, mood and decisions update there.</li>
+      </ul>
+      <button class="ghost" data-a="reset">Reset the demo</button>
+      <p class="mute" style="font-size:14px;margin-top:16px">Names, numbers and households are made up for the demo. Translations are a draft for native speakers to check.</p>
+    </div>
+  </div>
+</section>
+
+<section data-view="console" class="band" hidden><div class="wrap" id="vConsole"></div></section>
+<section data-view="shop" hidden id="vShop"></section>
+<section data-view="how" hidden id="vHow"></section>
+</main>
+<footer><div class="wrap">ReHome · prototype for AIG 2026 · sample data throughout · no real people, listings or prices.</div></footer>
+<div id="layer"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='#1d2b2a',SW='stroke="'+K+'" stroke-width="3" stroke-linejoin="round"';
+const shadow='<ellipse cx="60" cy="106" rx="38" ry="6" fill="#000" opacity=".13"/>';
+let ticks='';for(let i=0;i<12;i++){const a=i*Math.PI/6;ticks+=`<line x1="${60+Math.sin(a)*30}" y1="${58-Math.cos(a)*30}" x2="${60+Math.sin(a)*34}" y2="${58-Math.cos(a)*34}" stroke="${K}" stroke-width="${i%3?2:3.5}"/>`}
+let grille='';for(let y=56;y<=82;y+=7)for(let x=30;x<=54;x+=7)if((x-42)**2+(y-69)**2<200)grille+=`<circle cx="${x}" cy="${y}" r="2" fill="${K}" opacity=".55"/>`;
+const ART={
+teapot:shadow+`<path d="M92 60q18 0 15 20t-17 9" fill="none" stroke="${K}" stroke-width="5"/><path d="M33 72Q17 68 14 50h7q2 11 14 13" fill="#D9502C" ${SW}/><ellipse cx="60" cy="74" rx="33" ry="28" fill="#D9502C" ${SW}/><path d="M42 64q4-9 13-11" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/><ellipse cx="60" cy="47" rx="19" ry="5.5" fill="#F3EEE4" ${SW}/><circle cx="60" cy="38" r="5" fill="#F3EEE4" ${SW}/>`,
+fan:shadow+`<ellipse cx="60" cy="101" rx="25" ry="6" fill="#2E6F73" ${SW}/><rect x="55" y="72" width="10" height="29" fill="#9CC3BE" ${SW}/><circle cx="60" cy="44" r="33" fill="#E2EEEB" ${SW}/><g fill="#7FB3AD" ${SW}><ellipse cx="60" cy="27" rx="8" ry="15"/><ellipse cx="60" cy="27" rx="8" ry="15" transform="rotate(120 60 44)"/><ellipse cx="60" cy="27" rx="8" ry="15" transform="rotate(240 60 44)"/></g><circle cx="60" cy="44" r="23" fill="none" stroke="${K}" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="60" cy="44" r="6" fill="#F3EEE4" ${SW}/>`,
+radio:shadow+`<path d="M34 42q26-18 52 0" fill="none" stroke="${K}" stroke-width="4"/><line x1="94" y1="42" x2="110" y2="12" stroke="${K}" stroke-width="3"/><rect x="14" y="42" width="92" height="56" rx="11" fill="#C99A3E" ${SW}/><circle cx="42" cy="69" r="17" fill="#7A5A2B" ${SW}/>${grille}<rect x="68" y="54" width="30" height="13" rx="3" fill="#F3EEE4" ${SW}/><line x1="80" y1="56" x2="80" y2="65" stroke="#D9502C" stroke-width="2"/><circle cx="75" cy="83" r="6" fill="#F3EEE4" ${SW}/><circle cx="93" cy="83" r="6" fill="#F3EEE4" ${SW}/>`,
+bag:shadow+`<path d="M42 50q0-28 18-28t18 28" fill="none" stroke="${K}" stroke-width="5"/><path d="M24 50h72l-7 52H31z" fill="#7A3E2B" ${SW}/><path d="M24 50h72l-8 18H32z" fill="#93503A" ${SW}/><rect x="54" y="62" width="12" height="9" rx="2" fill="#E9C46A" ${SW}/>`,
+vase:shadow+`<path d="M48 18h24v12q0 6 8 16 14 18 6 40-6 16-26 16t-26-16q-8-22 6-40 8-10 8-16z" fill="#F4F1EA" ${SW}/><path d="M33 66q7-6 14 0t13 0 13 0 14 0" fill="none" stroke="#2A5DA8" stroke-width="3"/><path d="M36 80q6-5 12 0t12 0 12 0 12 0" fill="none" stroke="#2A5DA8" stroke-width="3"/><circle cx="60" cy="50" r="5" fill="#2A5DA8"/><circle cx="48" cy="92" r="3" fill="#2A5DA8"/><circle cx="72" cy="92" r="3" fill="#2A5DA8"/>`,
+chair:shadow+`<g stroke="${K}" stroke-width="4" stroke-linecap="round"><line x1="34" y1="74" x2="28" y2="104"/><line x1="86" y1="74" x2="92" y2="104"/><line x1="46" y1="74" x2="44" y2="100"/><line x1="74" y1="74" x2="76" y2="100"/></g><path d="M32 66V24q28-14 56 0v42z" fill="#D9B26F" ${SW}/><g stroke="#9A7434" stroke-width="2" opacity=".8"><path d="M40 26l40 36M52 20l32 30M36 40l30 26M80 26L40 62M68 20L36 50M84 40L54 66"/></g><rect x="26" y="62" width="68" height="13" rx="5" fill="#C08C45" ${SW}/>`,
+wok:shadow+`<path d="M14 58h80q-8 40-40 40T14 58z" fill="#3C4A4A" ${SW}/><path d="M24 64q30 10 62 0" stroke="#fff" opacity=".25" stroke-width="3" fill="none"/><path d="M94 60l20-8" stroke="${K}" stroke-width="4"/><rect x="104" y="44" width="14" height="9" rx="4" fill="#B5823F" ${SW} transform="rotate(-22 111 48)"/>`,
+clock:shadow+`<circle cx="60" cy="58" r="44" fill="#8F4A33" ${SW}/><circle cx="60" cy="58" r="37" fill="#F4F1EA" ${SW}/>${ticks}<line x1="60" y1="58" x2="60" y2="34" stroke="${K}" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="58" x2="76" y2="66" stroke="#D9502C" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="58" r="4" fill="${K}"/>`,
+books:shadow+`<rect x="22" y="80" width="78" height="18" rx="3" fill="#1E5C5D" ${SW}/><rect x="28" y="62" width="70" height="18" rx="3" fill="#D9502C" ${SW} transform="rotate(-3 60 70)"/><rect x="20" y="44" width="76" height="18" rx="3" fill="#EAD8B5" ${SW} transform="rotate(2 60 52)"/><rect x="30" y="26" width="62" height="18" rx="3" fill="#476778" ${SW} transform="rotate(-4 60 34)"/><g stroke="#fff" stroke-width="2" opacity=".6"><line x1="32" y1="89" x2="58" y2="89"/></g>`,
+papers:shadow+`<g ${SW}><rect x="18" y="74" width="84" height="26" rx="2" fill="#E8E2D2"/><rect x="22" y="56" width="80" height="20" rx="2" fill="#F1ECDD" transform="rotate(-4 60 66)"/><rect x="16" y="38" width="84" height="20" rx="2" fill="#E8E2D2" transform="rotate(3 60 48)"/></g><g stroke="${K}" stroke-width="1.5" opacity=".45"><line x1="26" y1="82" x2="70" y2="82"/><line x1="26" y1="88" x2="88" y2="88"/><line x1="26" y1="94" x2="60" y2="94"/></g><path d="M58 36v66M18 70h84" stroke="#B98A2E" stroke-width="3"/>`,
+umbrella:shadow+`<path d="M60 52v40q0 10 9 10t9-9" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M14 54q4-34 46-36 42 2 46 36-8-7-15 0-8-7-16 0-7-7-15 0-8-7-15 0-8-7-16 0-7-7-15 0z" fill="#1E5C5D" ${SW}/><path d="M60 18q-14 14-15 36M60 18q14 14 15 36" fill="none" stroke="${K}" stroke-width="2"/>`,
+box:shadow+`<path d="M20 44l40-16 40 16v50l-40 12-40-12z" fill="#D2B07A" ${SW}/><path d="M20 44l40 14 40-14M60 58v48" fill="none" ${SW}/>`
+};
+const art=k=>`<svg viewBox="0 0 120 120" aria-hidden="true">${ART[k]||ART.box}</svg>`;
+const pic=i=>i.img?`<img src="${esc(i.img)}" alt="">`:art(i.art);
+
+/* translations (draft) */
+const T={
+en:{hi:'Good morning, Mdm Tan',goal_t:"This week's small goal",goal:'Clear the path from the door to the kitchen',path:'{n}% of the path is clear',look:'Look at one item',look_s:"Take a photo. You don't have to decide today.",things:'My things',colls:'Collections',mems:'Memories',call:'Talk to Priya, my caseworker',feel:'How are you feeling today?',moods:['Upset','Worried','Tired','Okay','Calm'],scan_s:'Take a photo of one thing near the path. Just one.',photo:'Take or choose a photo',samples:'Or try one of these',looking:'Looking closely…',looks:'This looks like',notright:'Not quite? Pick or type the name',right:"Yes, that's it",justsave:'Just record it for now',q1:'When did you last use it?',q1o:['This month','This year','Longer ago',"I'm not sure"],q2:'Does it still work?',q2o:['Yes','Partly','No',"I don't know"],q3:'How do you feel about it?',q3o:['I still use it','It reminds me of someone','I might need it one day',"I'm ready to let it go"],decide:'What would you like to do?',choice:"It's your choice. There's no wrong answer.",keep:'Keep',later:'Decide later',rehome:'Give it a new home',recycle:'Recycle',keep_s:'Give it one place to live',later_s:"We'll ask again only if you want",rehome_s:'Sell or give to someone who needs it',recycle_s:'For things that are broken or unsafe',sug:'A gentle suggestion',route:'How should it find a new home?',sell:'Sell it, you keep 70%',donate:'Give it to someone who needs it',mem_t:'Add a memory (optional)',mem_s:'Where did it come from? Who does it remind you of?',save:'Save',another:'Look at another item',book:'Book a collection',home:'Home',notoday:'Not today, save for later',qof:'Question {a} of {b}',read:'Read aloud',saved:'Saved'},
+zh:{hi:'陈女士，早安',goal_t:'本周小目标',goal:'清出从大门到厨房的通道',path:'通道已清出 {n}%',look:'看看一件物品',look_s:'拍张照片。今天不必做决定。',things:'我的物品',colls:'收取安排',mems:'回忆',call:'联系我的社工 Priya',feel:'您今天感觉怎么样？',moods:['难过','担心','累','还好','平静'],scan_s:'拍一件通道附近的物品，一件就好。',photo:'拍照或选择照片',samples:'或试试这些',looking:'正在辨认……',looks:'这看起来像',notright:'不对？请选择或输入名称',right:'对，就是它',justsave:'先记录下来',q1:'您上次用它是什么时候？',q1o:['这个月','今年','更久以前','不确定'],q2:'它还能用吗？',q2o:['能用','部分能用','不能用','不知道'],q3:'您对它有什么感觉？',q3o:['我还在用','它让我想起某个人','也许有一天会用到','我准备放手了'],decide:'您想怎么做？',choice:'由您决定，没有错误的答案。',keep:'留着',later:'以后再决定',rehome:'给它找新家',recycle:'回收',keep_s:'给它一个固定的位置',later_s:'只有您愿意时我们才会再问',rehome_s:'出售或送给有需要的人',recycle_s:'适合已损坏或不安全的物品',sug:'温和的建议',route:'怎样为它找新家？',sell:'出售，您得 70%',donate:'送给有需要的人',mem_t:'留下一段回忆（可选）',mem_s:'它从哪里来？让您想起谁？',save:'保存',another:'再看一件',book:'预约收取',home:'首页',notoday:'今天先不，以后再说',qof:'第 {a} 题，共 {b} 题',read:'朗读',saved:'已保存'},
+ms:{hi:'Selamat pagi, Puan Tan',goal_t:'Matlamat kecil minggu ini',goal:'Kosongkan laluan dari pintu ke dapur',path:'{n}% laluan sudah kosong',look:'Lihat satu barang',look_s:'Ambil gambar. Tak perlu buat keputusan hari ini.',things:'Barang saya',colls:'Kutipan',mems:'Kenangan',call:'Hubungi Priya, pekerja sosial saya',feel:'Apa perasaan anda hari ini?',moods:['Sedih','Risau','Penat','Okey','Tenang'],scan_s:'Ambil gambar satu barang berhampiran laluan. Satu sahaja.',photo:'Ambil atau pilih gambar',samples:'Atau cuba salah satu ini',looking:'Sedang meneliti…',looks:'Ini kelihatan seperti',notright:'Tidak tepat? Pilih atau taip namanya',right:'Ya, betul',justsave:'Rekod dahulu',q1:'Bila kali terakhir anda gunakannya?',q1o:['Bulan ini','Tahun ini','Lebih lama','Tidak pasti'],q2:'Adakah ia masih berfungsi?',q2o:['Ya','Sebahagian','Tidak','Tidak tahu'],q3:'Apa perasaan anda tentangnya?',q3o:['Saya masih guna','Ia mengingatkan saya pada seseorang','Mungkin perlu suatu hari nanti','Saya sedia melepaskannya'],decide:'Apa yang anda mahu buat?',choice:'Pilihan anda. Tiada jawapan yang salah.',keep:'Simpan',later:'Fikir kemudian',rehome:'Beri rumah baharu',recycle:'Kitar semula',keep_s:'Beri ia satu tempat tetap',later_s:'Kami tanya lagi hanya jika anda mahu',rehome_s:'Jual atau beri kepada yang memerlukan',recycle_s:'Untuk barang rosak atau tidak selamat',sug:'Cadangan lembut',route:'Bagaimana ia patut dapat rumah baharu?',sell:'Jual, anda dapat 70%',donate:'Beri kepada yang memerlukan',mem_t:'Tambah kenangan (pilihan)',mem_s:'Dari mana asalnya? Siapa yang anda teringat?',save:'Simpan',another:'Lihat barang lain',book:'Tempah kutipan',home:'Utama',notoday:'Bukan hari ini, simpan dahulu',qof:'Soalan {a} daripada {b}',read:'Baca kuat',saved:'Disimpan'},
+ta:{hi:'காலை வணக்கம், திருமதி டான்',goal_t:'இந்த வாரத்தின் சிறிய இலக்கு',goal:'வாசலில் இருந்து சமையலறை வரை வழியைத் திறக்கவும்',path:'வழியின் {n}% தெளிவாக உள்ளது',look:'ஒரு பொருளைப் பாருங்கள்',look_s:'ஒரு படம் எடுங்கள். இன்றே முடிவெடுக்க வேண்டியதில்லை.',things:'என் பொருட்கள்',colls:'சேகரிப்பு',mems:'நினைவுகள்',call:'என் சமூகப் பணியாளர் பிரியாவிடம் பேசுங்கள்',feel:'இன்று நீங்கள் எப்படி உணர்கிறீர்கள்?',moods:['வருத்தம்','கவலை','சோர்வு','பரவாயில்லை','அமைதி'],scan_s:'வழிக்கு அருகில் உள்ள ஒரு பொருளைப் படம் எடுங்கள்.',photo:'படம் எடுங்கள் அல்லது தேர்ந்தெடுங்கள்',samples:'அல்லது இவற்றில் ஒன்றை முயற்சிக்கவும்',looking:'கவனமாகப் பார்க்கிறது…',looks:'இது இப்படித் தெரிகிறது',notright:'சரியில்லையா? பெயரைத் தேர்ந்தெடுக்கவும் அல்லது எழுதவும்',right:'ஆம், அதுதான்',justsave:'இப்போதைக்குப் பதிவு செய்யுங்கள்',q1:'கடைசியாக எப்போது இதைப் பயன்படுத்தினீர்கள்?',q1o:['இந்த மாதம்','இந்த ஆண்டு','நீண்ட காலத்துக்கு முன்','தெரியவில்லை'],q2:'இது இன்னும் வேலை செய்கிறதா?',q2o:['ஆம்','ஓரளவு','இல்லை','தெரியாது'],q3:'இதைப் பற்றி எப்படி உணர்கிறீர்கள்?',q3o:['நான் இன்னும் பயன்படுத்துகிறேன்','இது ஒருவரை நினைவூட்டுகிறது','ஒருநாள் தேவைப்படலாம்','விட்டுக்கொடுக்கத் தயார்'],decide:'என்ன செய்ய விரும்புகிறீர்கள்?',choice:'உங்கள் தேர்வு. தவறான பதில் இல்லை.',keep:'வைத்துக்கொள்',later:'பிறகு முடிவு செய்',rehome:'புதிய வீடு கொடு',recycle:'மறுசுழற்சி',keep_s:'இதற்கு ஒரு நிரந்தர இடம் கொடுங்கள்',later_s:'நீங்கள் விரும்பினால் மட்டுமே மீண்டும் கேட்போம்',rehome_s:'விற்கவும் அல்லது தேவைப்படுபவருக்குக் கொடுக்கவும்',recycle_s:'உடைந்த அல்லது பாதுகாப்பற்ற பொருட்களுக்கு',sug:'ஒரு மென்மையான பரிந்துரை',route:'இது எப்படிப் புதிய வீட்டைப் பெற வேண்டும்?',sell:'விற்கவும், உங்களுக்கு 70%',donate:'தேவைப்படுபவருக்குக் கொடுங்கள்',mem_t:'ஒரு நினைவைச் சேர்க்கவும் (விருப்பம்)',mem_s:'இது எங்கிருந்து வந்தது? யாரை நினைவூட்டுகிறது?',save:'சேமி',another:'இன்னொரு பொருளைப் பாருங்கள்',book:'சேகரிப்பை முன்பதிவு செய்யுங்கள்',home:'முகப்பு',notoday:'இன்று வேண்டாம், பிறகு பார்க்கலாம்',qof:'கேள்வி {a} / {b}',read:'உரக்கப் படி',saved:'சேமிக்கப்பட்டது'}};
+const LANGS=[['en','English'],['zh','中文'],['ms','Melayu'],['ta','தமிழ்']];
+const VOICE={en:'en-SG',zh:'zh-CN',ms:'ms-MY',ta:'ta-IN'};
+
+/* state */
+const dayStr=d=>d.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'});
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const DEC={keep:'var(--keep)',later:'var(--later)',rehome:'var(--rehome)',recycle:'var(--recycle)'};
+const DECN={keep:'Keep',later:'Decide later',rehome:'New home',recycle:'Recycle'};
+const PRICE={Kitchen:[8,20],Electronics:[15,40],Furniture:[30,80],'Clothing & bags':[10,30],'Décor & vintage':[12,35],Paper:[0,0],Toys:[5,15],'Household item':[5,15]};
+const seed=()=>({lang:'en',big:false,goal:null,access:[true,false,true,true,false],moodToday:null,
+ moods:[3,2,3,4,2,3,3,4,3,4,4,3,4],nextId:8,
+ items:[
+  {id:1,name:'Old newspapers',cat:'Paper',art:'papers',decision:'recycle',status:'collected',zone:'path'},
+  {id:2,name:'Electric fan',cat:'Electronics',art:'fan',decision:'rehome',route:'sell',status:'collecting',zone:'path',memory:'Kept us cool through the 1997 haze.'},
+  {id:3,name:'Teapot',cat:'Kitchen',art:'teapot',decision:'keep',status:'home',zone:'path',memory:"My mother's. It stays."},
+  {id:4,name:'Transistor radio',cat:'Electronics',art:'radio',decision:'later',status:'home',zone:'path'},
+  {id:5,name:'Handbag',cat:'Clothing & bags',art:'bag',decision:'later',status:'home',zone:'path'},
+  {id:6,name:'Blue-and-white vase',cat:'Décor & vintage',art:'vase',decision:'rehome',route:'donate',status:'collecting',zone:'path',memory:'Bought in Chinatown in 1988 for our new flat.'},
+  {id:7,name:'Wok',cat:'Kitchen',art:'wok',decision:'keep',status:'home',zone:'path'}],
+ colls:[{id:1,method:'contactless',date:dayStr(addDays(1)),slot:'9–11am',items:[2,6],stage:1}]});
+let S=null;try{S=JSON.parse(localStorage.getItem('rehome-v2'))}catch(e){}
+if(!S||!Array.isArray(S.items))S=seed();
+const save=()=>{try{localStorage.setItem('rehome-v2',JSON.stringify(S))}catch(e){}};
+const F={screen:'home',cur:null,ans:{},sel:null,method:'contactless',date:0,slot:'9–11am'};
+const t=k=>(T[S.lang]&&T[S.lang][k])??T.en[k];
+const goalText=()=>S.goal||t('goal');
+const pathPct=()=>Math.min(100,Math.round(S.items.filter(i=>i.zone==='path'&&i.decision!=='later').length/10*100));
+let toastT;function toast(m){$('#layer').innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('#layer').innerHTML='',2400)}
+
+/* floor plan picture */
+const ROOMS=[['Kitchen',10,10,110,80],['Bath',120,10,60,80],['Bedroom',180,10,130,110],['Entry',10,90,60,110],['Living',70,90,110,110],['Store',180,120,130,80]];
+const BLOBS=[[44,176,12],[30,156,-8],[46,138,20],[54,113,-14],[72,95,8],[57,76,-20],[71,60,14]];
+function plan({pct=null,cir=null}={}){
+ const fill=c=>c<=3?'#CFE6DE':c<=5?'#F0DDB5':c<=7?'#F2B394':'#E06A47';
+ let s=`<svg viewBox="0 0 320 210" class="plan" role="img" aria-label="Floor plan of the flat${pct!=null?', path '+pct+'% clear':''}">`;
+ s+=ROOMS.map((r,i)=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill="${cir?fill(cir[i]):'var(--card)'}" stroke="var(--ink)" stroke-width="2"/>`).join('');
+ s+=`<rect x="22" y="198" width="34" height="5" fill="var(--card)"/><path d="M22 200A34 34 0 0 1 56 166" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ s+=ROOMS.map((r,i)=>`<text x="${r[1]+7}" y="${r[2]+17}" font-size="11.5" font-weight="700" fill="${cir?'#142120':'var(--mute)'}">${r[0]}</text>`+(cir?`<text x="${r[1]+7}" y="${r[2]+31}" font-size="11" fill="#142120">${cir[i]}/9</text>`:'')).join('');
+ if(pct!=null){
+  const n=Math.round((1-pct/100)*BLOBS.length);
+  s+=BLOBS.slice(BLOBS.length-n).map(b=>`<rect x="${b[0]-7}" y="${b[1]-5}" width="14" height="10" rx="2" fill="#C99A3E" stroke="${K}" stroke-width="1.5" transform="rotate(${b[2]} ${b[0]} ${b[1]})"/>`).join('');
+  const pts='40,196 40,124 64,100 64,46';
+  s+=`<polyline points="${pts}" pathLength="100" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  s+=`<polyline class="path-on" points="${pts}" pathLength="100" fill="none" stroke="#D9502C" stroke-width="6" stroke-dasharray="${pct} 100" stroke-linecap="round"/>`;
+  s+=`<circle cx="40" cy="196" r="6" fill="#D9502C"/><circle cx="64" cy="46" r="7" fill="${pct>=100?'#D9502C':'var(--card)'}" stroke="#D9502C" stroke-width="3"/>`;
+ }
+ return s+'</svg>';
+}
+
+/* image recognition (MobileNet, runs in the browser) */
+const MAP=[[/teapot|coffeepot|frying pan|wok|dutch oven|crock pot|mixing bowl|soup bowl|cup|coffee mug|water jug|pitcher|measuring cup|spatula|ladle|plate|toaster|microwave|caldron|strainer|saltshaker|tray|espresso maker|waffle iron|rotisserie|beer glass|goblet/i,'Kitchen'],
+[/electric fan|television|monitor|screen|laptop|notebook|desktop computer|radio|cassette|cd player|tape player|ipod|cellular telephone|dial telephone|remote control|loudspeaker|joystick|mouse|computer keyboard|hand blower|iron|vacuum|digital clock|digital watch|reflex camera|polaroid camera|projector|printer|space heater|washer|refrigerator|sewing machine|modem|hard disc|switch/i,'Electronics'],
+[/folding chair|rocking chair|barber chair|throne|studio couch|desk|dining table|wardrobe|chiffonier|file|bookcase|china cabinet|four-poster|cradle|crib|park bench|medicine chest|entertainment center|chest|bassinet/i,'Furniture'],
+[/backpack|purse|mailbag|wallet|suit|jersey|sweatshirt|cardigan|trench coat|fur coat|kimono|jean|miniskirt|running shoe|sandal|clog|cowboy boot|loafer|umbrella|sunglass|cowboy hat|sombrero|bow tie|apron|abaya|poncho|sock|bonnet|stole|wool|velvet|handkerchief/i,'Clothing & bags'],
+[/vase|table lamp|lampshade|wall clock|analog clock|hourglass|candle|piggy bank|pot|mask|chime|gong|pinwheel|quilt|tray|window shade|bell|cup|pedestal|stupa|totem/i,'Décor & vintage'],
+[/book jacket|comic book|binder|envelope|crossword|menu|carton|paper towel|toilet tissue|packet|plastic bag|pop bottle|water bottle|beer bottle|wine bottle|can opener/i,'Paper'],
+[/teddy|jigsaw|ball|toy|puck|kite|rubber eraser|yo-yo/i,'Toys']];
+const NAMES={notebook:'Laptop',carton:'Cardboard box','studio couch':'Sofa',chiffonier:'Chest of drawers',file:'Filing cabinet',purse:'Handbag',jean:'Jeans',Loafer:'Shoes','hand blower':'Hair dryer',screen:'Television',monitor:'Computer screen','pop bottle':'Plastic bottle','water bottle':'Plastic bottle',caldron:'Cooking pot',pot:'Flower pot',mailbag:'Shoulder bag','analog clock':'Clock','wall clock':'Wall clock','book jacket':'Book','packet':'Packaging','teddy':'Soft toy','crock pot':'Slow cooker','dial telephone':'Old telephone','cellular telephone':'Mobile phone','desktop computer':'Computer'};
+const nice=l=>NAMES[l]||l.charAt(0).toUpperCase()+l.slice(1);
+const catOf=l=>{for(const [re,c] of MAP)if(re.test(l))return c;return 'Household item'};
+let MODEL=null,CLASSES=null;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+async function classify(img){
+ if(!window.tf){F.busy='Getting the recogniser ready (first time only)…';rApp();await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js')}
+ if(!MODEL){
+  const m=await (await fetch('model/model.json')).json();
+  const res=await fetch('model/weights.txt'),rd=res.body.getReader(),parts=[];let got=0,last=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(got-last>500000){last=got;F.busy=`Getting the recogniser ready… ${(got/1e6).toFixed(1)} of 7.2 MB`;rApp()}}
+  const b64=new TextDecoder().decode(await new Blob(parts).arrayBuffer()),bin=atob(b64.trim()),buf=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  MODEL=await tf.loadLayersModel(tf.io.fromMemory({modelTopology:m.modelTopology,weightSpecs:m.weightsManifest[0].weights,weightData:buf.buffer}));
+  CLASSES=await (await fetch('model/classes.json')).json()}
+ F.busy=t('looking');rApp();
+ const out=tf.tidy(()=>MODEL.predict(tf.browser.fromPixels(img).resizeBilinear([224,224]).toFloat().div(127.5).sub(1).expandDims()));
+ const p=await out.data();out.dispose();
+ const idx=[...p.keys()].sort((a,b)=>p[b]-p[a]).slice(0,8);const seen=new Set(),g=[];
+ for(const i of idx){const l=CLASSES[i],n=nice(l);if(seen.has(n))continue;seen.add(n);g.push({name:n,cat:catOf(l),p:p[i]});if(g.length===4)break}
+ return g;
+}
+function shrink(img,max){const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+async function handlePhoto(file){
+ try{
+  const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
+  const img=new Image();img.src=url;await img.decode();
+  F.cur={name:'',cat:'Household item',img:shrink(img,360),guesses:[]};F.ans={};F.screen='found';F.busy=t('looking');rApp();
+  try{const g=await classify(img);F.cur.guesses=g;if(g[0]){F.cur.name=g[0].name;F.cur.cat=g[0].cat;F.cur.sure=g[0].p}}catch(e){F.cur.err=true}
+ }catch(e){F.cur={name:'',cat:'Household item',art:'box',guesses:[],err:true};F.screen='found'}
+ F.busy=null;rApp();
+}
+
+/* resident app screens */
+const SAMPLES={clock:['Wall clock','Décor & vintage'],chair:['Rattan chair','Furniture'],umbrella:['Umbrella','Clothing & bags'],papers:['Old newspapers','Paper'],books:['Picture books','Paper'],wok:['Wok','Kitchen']};
+const ICAM='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const top=(back)=>`<div class="tb">${back?`<button class="back" data-a="go:${back}">← ${back==='home'?t('home'):'Back'}</button>`:'<b style="color:var(--teal2)">ReHome</b>'}<div class="tbr"><select id="lang" aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}"${S.lang===k?' selected':''}>${n}</option>`).join('')}</select><button class="sq" data-a="big" aria-pressed="${S.big}" aria-label="Bigger text">A+</button></div></div>`;
+const qscreen=(n)=>{const o=t('q'+n+'o');return `${top(n===1?'found':'q'+(n-1))}
+ <div class="prog"><span>${t('qof').replace('{a}',n).replace('{b}',3)}</span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span></div>
+ <h2 class="q" id="qtext">${t('q'+n)}</h2>
+ <div class="opts">${o.map((x,i)=>`<button class="opt" data-a="ans:${n}:${i}">${x}</button>`).join('')}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><button class="link" data-a="dec:later">${t('notoday')}</button><button class="chip" data-a="speak">${t('read')}</button></div>`};
+function suggestion(){const a=F.ans;if(a[3]===0||a[1]===0)return 'keep';if(a[2]===2&&a[3]===3)return 'recycle';if(a[3]===3)return 'rehome';return 'later'}
+const SCREENS={
+home:()=>{const p=pathPct(),nx=S.colls.find(c=>c.stage<4),n=S.items.filter(i=>i.status!=='collected'&&i.status!=='sold').length;
+ return `${top()}<h1 class="hi">${t('hi')}</h1><p class="mute" style="margin:2px 0 0">${dayStr(new Date())}</p>
+ <section class="card goal"><p class="lbl">${t('goal_t')}</p><h2>${esc(goalText())}</h2>${plan({pct:p})}<p class="pp"><b>${t('path').replace('{n}',p)}</b></p></section>
+ <button class="big-btn" data-a="go:scan">${ICAM}<span><b>${t('look')}</b><small>${t('look_s')}</small></span></button>
+ <div class="tiles"><button data-a="go:items"><b>${n}</b><span>${t('things')}</span></button><button data-a="go:track"><b>${nx?esc(nx.date.split(',')[0]):'–'}</b><span>${t('colls')}</span></button><button data-a="go:memories"><b>${S.items.filter(i=>i.decision==='rehome').length}</b><span>${t('mems')}</span></button></div>
+ <section class="card"><p class="lbl">${t('feel')}</p><div class="chips">${t('moods').map((m,i)=>`<button class="chip${S.moodToday===i+1?' on':''}" data-a="mood:${i+1}">${m}</button>`).join('')}</div></section>
+ <button class="ghost wide" data-a="call">${t('call')}</button>${F.call?`<p class="note">Priya Raman, caseworker · 6123 4567 (sample number). She sees your progress before each visit, never your photos.</p>`:''}`},
+scan:()=>`${top('home')}<h1 class="hi">${t('look')}</h1><p>${t('scan_s')}</p>
+ <label class="drop">${ICAM}<span>${t('photo')}</span><small class="mute">Stays on this phone</small><input id="photo" type="file" accept="image/*" capture="environment"></label>
+ <p class="lbl" style="margin-top:18px">${t('samples')}</p>
+ <div class="samples">${Object.entries(SAMPLES).map(([k,v])=>`<button data-a="sample:${k}">${art(k)}${v[0]}</button>`).join('')}</div>`,
+found:()=>{const c=F.cur;if(!c)return SCREENS.scan();
+ const sure=c.sure==null?'':c.sure>.5?'Fairly sure':c.sure>.2?'A good guess':'Not very sure';
+ return `${top('scan')}<div class="hero-item">${pic(c)}</div>
+ ${F.busy?`<p class="q" role="status">${esc(F.busy)}</p>`:`
+ ${c.name?`<p class="lbl">${t('looks')}${sure?' · '+sure:''}</p><h2 class="q" style="margin-top:0">${esc(c.name)}</h2><p class="mute" style="margin-top:-10px">${esc(c.cat)}</p>`:`<h2 class="q">${c.err?"I couldn't tell what this is.":''} What is it?</h2>`}
+ ${c.name?`<button class="primary wide" data-a="go:q1">${t('right')}</button>`:''}
+ <p class="lbl" style="margin-top:16px">${t('notright')}</p>
+ ${c.guesses&&c.guesses.length>1?`<div class="chips" style="margin-bottom:10px">${c.guesses.slice(1).map((g,i)=>`<button class="chip" data-a="alt:${i+1}">${esc(g.name)}</button>`).join('')}</div>`:''}
+ <form class="inline" id="nameform"><input type="text" id="nm" placeholder="e.g. rice cooker" aria-label="Item name"><button class="chip" type="submit">OK</button></form>
+ <button class="link" data-a="dec:later">${t('justsave')}</button>`}`},
+q1:()=>qscreen(1),q2:()=>qscreen(2),q3:()=>qscreen(3),
+decide:()=>{const sg=suggestion();return `${top('q3')}<div style="display:flex;gap:12px;align-items:center"><div class="thumb">${pic(F.cur)}</div><b>${esc(F.cur.name)}</b></div>
+ <h2 class="q">${t('decide')}</h2><p style="margin-top:-8px">${t('choice')}</p>
+ <div class="tags">${['keep','later','rehome','recycle'].map(d=>`${d===sg?`<p class="sug">${t('sug')}</p>`:''}<button class="tag" style="--c:${DEC[d]}" data-a="dec:${d}"><b>${t(d)}</b><small>${t(d+'_s')}</small></button>`).join('')}</div>
+ ${sg==='later'&&F.ans[3]===1?`<p class="note">Some people keep a photo and the story instead of the object. You can add one in Memories, whatever you choose.</p>`:''}
+ ${F.ans[3]===2&&F.ans[1]===2?`<p class="note">If you needed one again, could you borrow it or get one easily? No need to answer now.</p>`:''}`},
+route:()=>{const ok=F.cur.cat!=='Paper'&&F.ans[2]!==2,r=PRICE[F.cur.cat]||PRICE['Household item'];return `${top('decide')}<h2 class="q">${t('route')}</h2><div class="mth">
+ ${ok?`<button data-a="route:sell"><b>${t('sell')}</b><small>Similar items sell for S$${r[0]}–${r[1]}. You'd get about S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)}. You approve the price first.</small></button>`:''}
+ <button data-a="route:donate"><b>${t('donate')}</b><small>Goes to a partner charity or a family that asked for one.</small></button></div>
+ ${ok?'':'<p class="note">Selling works best for things that still work. This one can still go to someone who can repair or reuse it.</p>'}`},
+memory:()=>`${top('decide')}<div class="hero-item" style="aspect-ratio:16/9">${pic(F.cur)}</div><h2 class="q">${t('mem_t')}</h2><p class="mute" style="margin-top:-10px">${t('mem_s')}</p>
+ <textarea id="memtext" placeholder="Bought for our first flat…"></textarea>
+ <button class="primary wide" style="margin-top:12px" data-a="savemem">${t('save')}</button>`,
+saved:()=>{const i=F.last,d=i.decision,r=PRICE[i.cat]||[5,15];
+ const msg={keep:"Kept. That's a decision too. Giving it one home spot keeps the path clear.",later:"Saved for later. We'll only bring it up again if you want to.",rehome:i.route==='sell'?`It will find a new home. When it sells you'll get about S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)}.`:'It will go to someone who needs it.',recycle:"We'll make sure it's recycled properly, not just thrown away."}[d];
+ return `${top('home')}<div class="hero-item" style="aspect-ratio:16/9">${pic(i)}</div><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span><h2 class="q" style="margin-top:10px">${t('saved')}: ${esc(i.name)}</h2><p>${msg}</p>
+ <div class="card goal" style="padding:12px">${plan({pct:pathPct()})}<p class="pp"><b>${t('path').replace('{n}',pathPct())}</b></p></div>
+ <div style="display:grid;gap:10px"><button class="primary" data-a="go:scan">${t('another')}</button>${d==='rehome'||d==='recycle'?`<button class="ghost" data-a="go:collect">${t('book')}</button>`:''}<button class="link" data-a="go:home">${t('home')}</button></div>`},
+items:()=>{const g=['later','keep','rehome','recycle'];return `${top('home')}<h1 class="hi">${t('things')}</h1>
+ ${g.map(d=>{const L=S.items.filter(i=>i.decision===d);if(!L.length)return '';return `<h3 style="margin:20px 0 6px;font-size:1em"><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span> <span class="mute">${L.length}</span></h3>`+L.map(i=>`<div class="row"><div class="thumb">${pic(i)}</div><div class="grow"><b>${esc(i.name)}</b><br><small class="mute">${esc(i.cat)}${i.status==='collecting'?' · collection booked':i.status==='collected'?' · collected':i.status==='sold'?' · found a new home':''}</small></div>${d==='later'?`<button class="chip" data-a="revisit:${i.id}">Look again</button>`:''}</div>`).join('')}).join('')}`},
+collect:()=>{const el=S.items.filter(i=>(i.decision==='rehome'||i.decision==='recycle')&&i.status==='home');if(!F.sel)F.sel=el.map(i=>i.id);
+ const M=[['contactless','Contactless','Put the bag just inside your door. The collector rings, you pass it out. No one comes in.'],['assisted','Assisted','A collector you have met before helps carry bulky things. They only take what is tagged.'],['dropoff','Drop off','Bring small items to your nearest community centre collection point.']];
+ return `${top('home')}<h1 class="hi">${t('book')}</h1>
+ ${el.length?`<p class="lbl" style="margin-top:14px">Items going</p>${el.map(i=>`<label class="row chk"><input type="checkbox" data-sel="${i.id}"${F.sel.includes(i.id)?' checked':''}><div class="thumb">${pic(i)}</div><span class="grow"><b>${esc(i.name)}</b><br><small class="mute">${t(i.decision)}</small></span></label>`).join('')}
+ <p class="lbl" style="margin-top:16px">How</p><div class="mth">${M.map(m=>`<button class="${F.method===m[0]?'on':''}" data-a="method:${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
+ <p class="lbl" style="margin-top:16px">When</p><div class="chips">${[1,2,3,4,5].map(n=>`<button class="chip${F.date===n?' on':''}" data-a="date:${n}">${dayStr(addDays(n))}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:8px">${['9–11am','2–4pm','6–8pm'].map(s=>`<button class="chip${F.slot===s?' on':''}" data-a="slot:${s}">${s}</button>`).join('')}</div>
+ ${F.method==='contactless'?'<p class="note">Please keep bags inside until the collector rings. Corridors must stay clear for fire safety.</p>':''}
+ <button class="primary wide" style="margin-top:12px" data-a="confirm">Confirm collection</button>`:`<p>Nothing is waiting to be collected. Items you tag <b>${t('rehome')}</b> or <b>${t('recycle')}</b> will show up here.</p><button class="primary wide" data-a="go:scan">${t('look')}</button>`}
+ ${S.colls.length?`<button class="link" data-a="go:track">See booked collections</button>`:''}`},
+track:()=>{const ST=['Booked','Collector assigned','On the way','Collected','Found a new home'];
+ return `${top('home')}<h1 class="hi">${t('colls')}</h1>${S.colls.length?S.colls.slice().reverse().map(c=>`<section class="card"><p class="lbl">${esc(c.date)} · ${esc(c.slot)} · ${esc({contactless:'Contactless',assisted:'Assisted',dropoff:'Drop off'}[c.method])}</p>
+ <div class="chips" style="gap:6px">${c.items.map(id=>{const i=S.items.find(x=>x.id===id);return i?`<span class="thumb" style="width:44px;height:44px" title="${esc(i.name)}">${pic(i)}</span>`:''}).join('')}</div>
+ ${c.stage>=1&&c.stage<3?'<p class="note">Your collector: <b>Ahmad R.</b> Ask for code <b>4831</b> at the door.</p>':''}
+ <ol class="tl">${ST.map((s,i)=>`<li class="${i<c.stage?'done':i===c.stage?'now':''}">${s}</li>`).join('')}</ol>
+ ${c.stage<4?`<button class="chip" data-a="adv:${c.id}">Demo: next update</button>`:''}</section>`).join(''):`<p>No collections yet.</p><button class="primary wide" data-a="go:collect">${t('book')}</button>`}`},
+memories:()=>{const L=S.items.filter(i=>i.decision==='rehome');return `${top('home')}<h1 class="hi">${t('mems')}</h1><p class="mute">Things you passed on, and what they meant. Only you can see this page.</p>
+ ${L.length?L.map(i=>`<section class="card mem"><div class="thumb">${pic(i)}</div><div><b>${esc(i.name)}</b>${i.memory?`<q>${esc(i.memory)}</q>`:'<br>'}<small class="mute">${i.status==='sold'?'Found a new home':i.status==='collected'?'On its way to a new home':'Waiting for collection'}</small></div></section>`).join(''):'<p>Nothing here yet.</p>'}`}
+};
+function rApp(){const p=$('#phone');p.classList.toggle('big',!!S.big);const s=$('#screen');s.innerHTML=(SCREENS[F.screen]||SCREENS.home)();s.scrollTop=0;document.documentElement.lang=S.lang==='zh'?'zh':S.lang}
+function commit(dec){const c=F.cur;let it;
+ if(F.revisit){it=S.items.find(i=>i.id===F.revisit);Object.assign(it,{decision:dec,route:c.route,memory:c.memory||it.memory})}
+ else{it={id:S.nextId++,name:c.name||'Something',cat:c.cat||'Household item',art:c.art,img:c.img,decision:dec,route:c.route,memory:c.memory,status:'home',zone:'path'};S.items.push(it)}
+ F.last=it;F.revisit=null;F.sel=null;save();F.screen='saved';rApp()}
+
+/* caseworker console */
+const STAGES=['Engage','Open paths','Rehome','Maintain'];
+const ACCESS=['Front door opens fully','Clear path to the bed','Stove and sink usable','Toilet and shower usable','Window reachable (fire escape)'];
+const HH=[
+ {id:'H-0117',name:'Mr Lim K.',age:68,area:'Bedok',stage:2,cir:[4,2,5,3,4,6],decided:41,rehomed:18,earn:142,moods:[3,4,4,3,4,4,5,4,4,4,5,4,4,5],access:[true,true,true,true,false],goal:'Clear the bedroom floor around the bed',next:'Thu 10 Dec',flag:''},
+ {id:'H-0151',name:'Mdm Rahmah B.',age:75,area:'Woodlands',stage:0,cir:[7,5,7,6,6,8],decided:6,rehomed:1,earn:0,moods:[2,2,3,0,0,2,3,0,0,0,0,0,0,0],access:[false,false,true,true,false],goal:'Get to know the app with Priya',next:'Tue 8 Dec',flag:'Has not opened the app in 7 days'},
+ {id:'H-0098',name:'Mr Rajan P.',age:81,area:'Toa Payoh',stage:3,cir:[2,1,3,2,2,3],decided:132,rehomed:64,earn:516,moods:[4,4,5,4,4,3,4,4,4,5,4,4,3,3],access:[true,true,true,true,true],goal:'Keep the living room table clear',next:'Mon 14 Dec',flag:'14 new items in 2 weeks: possible re-accumulation'},
+ {id:'H-0163',name:'Mdm Wong L.',age:66,area:'Jurong West',stage:1,cir:[6,4,8,5,5,7],decided:19,rehomed:7,earn:38,moods:[3,3,2,3,3,4,3,3,2,3,3,3,4,3],access:[true,false,false,true,false],goal:'Make the stove usable again',next:'Wed 9 Dec',flag:''},
+ {id:'H-0129',name:'Mr Ho C.',age:79,area:'Tampines',stage:2,cir:[3,3,5,6,3,4],decided:58,rehomed:22,earn:201,moods:[4,3,4,4,3,4,4,3,4,4,4,3,4,4],access:[false,true,true,true,true],goal:'Move the corridor rack back inside',next:'Fri 11 Dec',flag:'Town council reported a rack in the common corridor'}];
+function tanHH(){const p=pathPct(),D=S.items.filter(i=>i.decision!=='later'),base=[5,3,6,6,5,7];
+ const cir=base.map((v,i)=>i===0||i===3?Math.max(2,v-Math.round(p/30)):i===4?Math.max(2,v-Math.round(p/50)):v);
+ const m=S.moods.slice(-13).concat([S.moodToday||0]);
+ const flag=S.moodToday&&S.moodToday<=2?'Felt '+T.en.moods[S.moodToday-1].toLowerCase()+' today: consider a call':p>=100?'Weekly goal reached: set the next one':'';
+ return {id:'H-0142',name:'Mdm Tan S.',age:72,area:'Ang Mo Kio',stage:p>=60?2:1,cir,decided:D.length,rehomed:S.items.filter(i=>i.decision==='rehome').length,earn:S.items.filter(i=>i.status==='sold'&&i.route==='sell').length*14,moods:m,access:S.access,goal:goalText(),next:'Mon 7 Dec',flag,live:true,pct:p}}
+let SEL='H-0142';const NOTES={};
+function rConsole(){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL)||L[0];
+ const tot=L.reduce((a,x)=>({d:a.d+x.decided,r:a.r+x.rehomed,e:a.e+x.earn}),{d:0,r:0,e:0});
+ const checkins=L.reduce((a,x)=>a+x.moods.slice(-7).filter(v=>v>0).length,0);
+ const decs=h.live?['keep','later','rehome','recycle'].map(d=>[d,S.items.filter(i=>i.decision===d).length]):[['keep',Math.round(h.decided*.35)],['later',Math.round(h.decided*.15)],['rehome',h.rehomed],['recycle',Math.max(0,h.decided-Math.round(h.decided*.5)-h.rehomed)]];
+ const dsum=decs.reduce((a,x)=>a+x[1],0)||1;
+ $("#vConsole").innerHTML=`<span class="pill">Caseworker console · Priya Raman (sample)</span>
+ <h1 style="font-size:clamp(32px,4vw,46px);margin-top:12px;max-width:24ch">${L.filter(x=>x.flag).length} households need a look this week</h1>
+ <div class="kpis"><div><b>${L.length}</b><span>Active households</span></div><div><b>${tot.d}</b><span>Items decided by residents</span></div><div><b>${tot.r}</b><span>Items rehomed</span></div><div><b>${checkins}</b><span>Mood check-ins, last 7 days</span></div><div><b>S$${tot.e}</b><span>Paid out to residents</span></div></div>
+ <div class="cgrid"><div><table class="stack"><thead><tr><th>Household</th><th>Stage</th><th>Worst room</th><th class="num">Decided</th><th>Needs attention</th></tr></thead><tbody>
+ ${L.map(x=>`<tr class="${x.id===SEL?'sel':''}" data-a="hh:${x.id}" tabindex="0"><td><b>${esc(x.name)}</b><br><small class="mute">${x.age} · ${esc(x.area)}</small></td><td>${STAGES[x.stage]}</td><td><div class="bar" title="${Math.max(...x.cir)}/9"><i style="width:${Math.max(...x.cir)/9*100}%"></i></div></td><td class="num">${x.decided}</td><td class="flag">${esc(x.flag)}</td></tr>`).join('')}
+ </tbody></table>
+ <section class="panel" style="margin-top:24px"><h3 style="margin-top:0">Impact report for funders</h3><p class="mute" style="font-size:15px;margin-top:0">What a family service centre or CSR sponsor receives each month. Estimates use 2.1 kg per rehomed item.</p>
+ <div class="two"><div><b style="font-size:30px">${(tot.r*2.1).toFixed(0)} kg</b><br><span class="mute">kept out of the incinerator</span></div><div><b style="font-size:30px">${L.filter(x=>x.access.filter(Boolean).length>=4).length} of ${L.length}</b><br><span class="mute">homes with 4+ safe access points</span></div></div>
+ <button class="ghost" style="margin-top:14px" data-a="copyrep">Copy report text</button></section></div>
+ <section class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>${esc(h.name)}</h2><p class="mute" style="margin:4px 0 0">${h.age} · ${esc(h.area)} · ${h.id} · next visit ${esc(h.next)}</p></div>${h.live?'<span class="pill" style="align-self:start">Live from the resident app</span>':''}</div>
+ <div class="steps">${STAGES.map((s,i)=>`<span class="${i<=h.stage?'on':''}">${s}</span>`).join('')}</div>
+ ${h.flag?`<p class="note flag" style="margin-top:14px">${esc(h.flag)}</p>`:''}
+ <h3>Rooms (clutter rating, 1 clear to 9 blocked)</h3>${plan({pct:h.live?h.pct:null,cir:h.cir})}
+ <div class="legend"><span style="--c:#CFE6DE">1–3 usable</span><span style="--c:#F0DDB5">4–5 crowded</span><span style="--c:#F2B394">6–7 hard to use</span><span style="--c:#E06A47">8–9 blocked</span></div>
+ <h3>Safe access</h3>${ACCESS.map((a,i)=>`<label class="chk"><input type="checkbox" data-acc="${i}"${h.access[i]?' checked':''}> ${a}</label>`).join('')}
+ <h3>This week's goal</h3><form class="inline" id="goalform"><input type="text" id="goalin" value="${esc(h.goal)}" aria-label="Weekly goal"><button class="primary" type="submit" style="min-height:48px">Set</button></form>${h.live?'<p class="mute" style="font-size:14px;margin:6px 0 0">Shows on Mdm Tan\'s home screen.</p>':''}
+ <h3>Mood check-ins, last 14 days</h3><div class="moodbars">${h.moods.map(v=>`<i class="${v===0?'none':v<=2?'low':''}" style="height:${v?v/5*100:4}%" title="${v?T.en.moods[v-1]:'No check-in'}"></i>`).join('')}</div><p class="mute" style="font-size:13.5px;margin:6px 0 0">Coral marks an upset or worried day. Grey: no check-in.</p>
+ <h3>Decisions so far</h3><div class="seg">${decs.map(([d,n])=>`<i style="width:${n/dsum*100}%;background:${DEC[d]}"></i>`).join('')}</div><div class="legend">${decs.map(([d,n])=>`<span style="--c:${DEC[d]}">${DECN[d]} ${n}</span>`).join('')}</div>
+ <h3>Visit notes</h3><textarea id="notes" placeholder="Private to the care team">${esc(NOTES[h.id]||'')}</textarea>
+ <p class="consent" style="margin-top:16px"><b>What ${esc(h.name)} shares with you:</b> decisions, mood check-ins and path progress. <b>Never shared:</b> photos of the home or items. Every sale is approved by the resident first.</p></section></div>`}
+
+/* thrift shop */
+const SHOP=[
+ {id:1,name:'Enamel teapot, 1970s',price:18,cat:'Kitchen',art:'teapot',cond:'Good, small chip on the lid',ch:'Carousell',story:'Made Sunday tea for one family for forty years.'},
+ {id:2,name:'Rattan armchair',price:45,cat:'Furniture',art:'chair',cond:'Very good, re-woven arm',ch:'ReHome',story:'From a flat in the east that is making room for a walking frame.'},
+ {id:3,name:'Table fan, 3-speed',price:22,cat:'Electronics',art:'fan',cond:'Tested and working',ch:'Shopee',story:'Safety-checked by our electrician partner before listing.'},
+ {id:4,name:'Transistor radio',price:35,cat:'Vintage',art:'radio',cond:'Works, crackles on AM',ch:'Carousell',story:'Still finds the old Rediffusion-era stations, nearly.'},
+ {id:5,name:'Blue-and-white vase',price:28,cat:'Décor',art:'vase',cond:'Excellent',ch:'Carousell',story:'Bought in Chinatown in 1988 for a brand-new flat.'},
+ {id:6,name:'Leather handbag',price:30,cat:'Bags',art:'bag',cond:'Good, worn handles',ch:'Shopee',story:'Cleaned and conditioned by volunteers.'},
+ {id:7,name:'Carbon-steel wok',price:15,cat:'Kitchen',art:'wok',cond:'Re-seasoned',ch:'ReHome',story:'Seasoned by decades of cooking. Only gets better.'},
+ {id:8,name:'Wall clock',price:20,cat:'Vintage',art:'clock',cond:'New battery fitted',ch:'Carousell',story:'Kept time in a living room in the north-east.'},
+ {id:9,name:'Folding umbrella',price:6,cat:'Bags',art:'umbrella',cond:'Good',ch:'Shopee',story:'Barely used. Ready for the next monsoon.'},
+ {id:10,name:'Picture books, set of 6',price:8,cat:'Books',art:'books',cond:'Good, names inside covers',ch:'ReHome',story:'Read to three grandchildren.'}];
+let SCAT='All',OPEN=null;
+function rShop(){const cats=['All',...new Set(SHOP.map(s=>s.cat))],L=SHOP.filter(s=>SCAT==='All'||s.cat===SCAT);
+ $("#vShop").innerHTML=`<div class="band shophero"><div class="wrap"><div><span class="pill" style="background:var(--card)">ReHome Thrift · sample listings</span><h1 style="margin:14px 0">Pre-loved household goods, checked and cleaned</h1><p style="font-size:17px;max-width:46ch;color:var(--ink)">Every item comes from a home that is making space with a caseworker's support. <b>70% of each sale goes back to the person who owned it.</b> We list on Carousell and Shopee under one shop name, so no seller's address or identity is ever shown.</p></div>
+ <div class="shelf">${['teapot','radio','vase','clock','chair','bag'].map(k=>`<div>${art(k)}</div>`).join('')}</div></div></div>
+ <div class="band"><div class="wrap"><div class="chips scroll" style="flex-wrap:nowrap">${cats.map(c=>`<button class="chip${SCAT===c?' on':''}" style="flex:none" data-a="scat:${c}">${c}</button>`).join('')}</div>
+ <div class="grid">${L.map(s=>`<button class="prod" data-a="open:${s.id}"><div class="pic">${art(s.art)}</div><div class="bd"><h3>${s.name}</h3><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="price">S$${s.price}</span><span class="ch">${s.ch}</span></div><small class="mute">${s.cond}</small></div></button>`).join('')}</div></div></div>
+ <div class="band" style="background:var(--soft)"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,40px);max-width:26ch">Moving or downsizing? We sort, list and collect for you</h2><p style="max-width:62ch">Paid clearances for any household fund free support for residents who hoard. Prices below are placeholders for the pitch.</p>
+ <div class="pk"><div><span class="lbl">One room</span><b>S$180</b><span>Sorting, collection, listing of resellable items, responsible disposal of the rest.</span></div><div><span class="lbl">Whole flat</span><b>S$480</b><span>Two-person team, one day, resale proceeds shared 70/30.</span></div><div><span class="lbl">Downsizing or estate</span><b>From S$900</b><span>For families clearing a parent's home, with a memory book of photos.</span></div></div>
+ <form id="clearform" class="panel" style="max-width:620px;display:grid;gap:10px"><b>Ask for a quote</b><input type="text" required placeholder="Your name" aria-label="Your name"><input type="tel" placeholder="Phone" aria-label="Phone"><input type="text" placeholder="Area, e.g. Bishan" aria-label="Area"><button class="primary" type="submit">Request a quote</button></form></div></div>`;
+ if(OPEN){const s=SHOP.find(x=>x.id===OPEN);$('#layer').innerHTML=`<div class="drawer" data-a="close"><div data-stop="1" role="dialog" aria-label="${s.name}"><button class="back" data-a="close">× Close</button><div class="hero-item" style="aspect-ratio:1">${art(s.art)}</div><h2 style="font-size:30px">${s.name}</h2><p class="price" style="margin:8px 0">S$${s.price}</p><p><b>Condition:</b> ${s.cond}<br><b>Category:</b> ${s.cat}</p><p class="note">${s.story}</p><p class="mute" style="font-size:14px">S$${(s.price*.7).toFixed(2)} goes to the previous owner. S$${(s.price*.3).toFixed(2)} covers collection, cleaning and listing.</p><a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${s.ch==='Shopee'?'https://shopee.sg':'https://www.carousell.sg'}">${s.ch==='ReHome'?'Reserve for pick-up':'Buy on '+s.ch}</a></div></div>`}}
+
+/* how it works */
+function rHow(){$("#vHow").innerHTML=`<div class="band how"><div class="wrap"><span class="pill">The pitch in one page</span><h1 style="margin-top:14px">Helping people who hoard make space one item at a time, with their caseworker beside them</h1>
+ <p style="font-size:18px;max-width:64ch">ReHome is a tool for social service agencies. Caseworkers use it to set small goals and follow progress; residents use it between visits to make their own decisions; usable belongings are resold or donated so nothing feels wasted.</p>
+ <div class="facts"><div><b>627</b>severe hoarding cases monitored in Singapore, Jan 2025</div><div><b>450</b>active cases with community groups, Mar 2026, up from 253 in 2021</div><div><b>3–6 yrs</b>of steady support some cases need before real improvement</div></div><p class="mute" style="font-size:14px;margin-top:-10px">Figures from CNA reporting collected in our research doc.</p>
+ <div class="pillars"><div><span class="pill">Empower</span><h3>Gradual decisions</h3><ul><li>Photo recognition names the item</li><li>Three gentle questions, never "do you really need this?"</li><li>Four tags, including Decide later</li><li>Goals start with walkways and doors</li></ul></div>
+ <div><span class="pill">ReHome</span><h3>A second life</h3><ul><li>Resale on Carousell and Shopee under one shop name</li><li>Donation and proper recycling routes</li><li>Contactless, assisted or drop-off collection</li><li>A private Memories page for what was passed on</li></ul></div>
+ <div><span class="pill">Support</span><h3>Stopping the relapse</h3><ul><li>Caseworker console with room ratings and safe-access checks</li><li>Daily mood check-ins flag hard days</li><li>Re-accumulation alerts after the clean-up</li><li>Impact reports for funders</li></ul></div></div></div></div>
+ <div class="band tealband"><div class="wrap"><h2>Who pays</h2><p style="max-width:62ch">B2B first, so the people we help are never the ones funding it. All prices are hypothetical and need validating with agencies.</p>
+ <table class="stack" style="margin-top:16px"><thead><tr><th>Customer</th><th>Pays for</th><th>Model</th></tr></thead><tbody>
+ <tr><td><b>Social service agencies</b></td><td>Console, case tools, coordinated collection</td><td>Subscription per team, e.g. S$1,500 a month</td></tr>
+ <tr><td><b>CSR sponsors</b></td><td>Sponsored households with an impact report</td><td>Per household sponsored</td></tr>
+ <tr><td><b>Households moving or downsizing</b></td><td>Paid clearances</td><td>Service fee, cross-subsidises residents</td></tr>
+ <tr><td><b>Thrift shoppers</b></td><td>Checked, cleaned second-hand goods</td><td>30% commission, 70% to the owner</td></tr></tbody></table>
+ <h2 style="margin-top:36px">Safeguards</h2><ul style="max-width:70ch;font-size:17px"><li>Photos never become public listings; the shop shows our own pictures.</li><li>We only take what someone already owns, and never measure progress in dollars, so selling can't become a reason to collect more.</li><li>Residents approve every sale and every collection; collectors only take what is tagged.</li><li>Nothing waits in the corridor: collections have a set window for fire safety.</li><li>ReHome supports caseworkers and counsellors; it does not replace them.</li></ul>
+ <div class="sdg"><span>SDG 3 Good health</span><span>SDG 10 Reduced inequalities</span><span>SDG 11 Sustainable cities</span><span>SDG 12 Responsible consumption</span></div></div></div>`}
+
+/* events */
+const ACT={
+ go:v=>{if(v==='q1'&&F.cur&&!F.cur.name)return;F.screen=v;if(v==='collect')F.sel=null;rApp()},
+ big:()=>{S.big=!S.big;save();rApp()},
+ mood:v=>{S.moodToday=+v;save();rApp();toast('Thanks. Priya will see this.')},
+ call:()=>{F.call=!F.call;rApp()},
+ sample:k=>{F.cur={name:SAMPLES[k][0],cat:SAMPLES[k][1],art:k,guesses:[]};F.ans={};F.revisit=null;F.screen='found';rApp()},
+ alt:i=>{const g=F.cur.guesses[+i];F.cur.guesses.splice(+i,1);F.cur.guesses.unshift(g);F.cur.name=g.name;F.cur.cat=g.cat;F.cur.sure=g.p;rApp()},
+ ans:v=>{const [q,a]=v.split(':').map(Number);F.ans[q]=a;F.screen=q<3?'q'+(q+1):'decide';rApp()},
+ dec:d=>{if(!F.cur)return;if(!F.cur.name)F.cur.name='Something to look at later';if(d==='rehome'){F.screen='route';rApp()}else if(d==='keep'&&F.ans[3]===1){F.cur.route=null;F.cur.decisionPending='keep';F.screen='memory';rApp()}else commit(d)},
+ route:r=>{F.cur.route=r;F.cur.decisionPending='rehome';F.screen='memory';rApp()},
+ savemem:()=>{const m=$('#memtext').value.trim();if(m)F.cur.memory=m;commit(F.cur.decisionPending||'rehome')},
+ revisit:id=>{const i=S.items.find(x=>x.id===+id);F.cur={...i,guesses:[]};F.revisit=i.id;F.ans={};F.screen='q1';rApp()},
+ method:m=>{F.method=m;rApp()},date:n=>{F.date=+n;rApp()},slot:s=>{F.slot=s;rApp()},
+ confirm:()=>{if(!F.sel.length)return toast('Choose at least one item');if(!F.date)return toast('Choose a day');const id=S.colls.length+1;S.colls.push({id,method:F.method,date:dayStr(addDays(F.date)),slot:F.slot,items:F.sel.slice(),stage:0});S.items.forEach(i=>{if(F.sel.includes(i.id))i.status='collecting'});F.sel=null;save();F.screen='track';rApp();toast('Collection booked')},
+ adv:id=>{const c=S.colls.find(x=>x.id===+id);c.stage++;if(c.stage>=3)S.items.forEach(i=>{if(c.items.includes(i.id))i.status=c.stage>=4?'sold':'collected'});save();rApp()},
+ speak:()=>{try{const u=new SpeechSynthesisUtterance($('#qtext').textContent+'. '+[...document.querySelectorAll('.opt')].map(b=>b.textContent).join('. '));u.lang=VOICE[S.lang];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Read aloud is not available here')}},
+ reset:()=>{S=seed();save();Object.assign(F,{screen:'home',cur:null,ans:{},sel:null});rApp();toast('Demo reset')},
+ hh:id=>{SEL=id;rConsole()},
+ copyrep:()=>{const L=[tanHH(),...HH],r=L.reduce((a,x)=>a+x.rehomed,0);const txt=`ReHome monthly impact (sample)\nHouseholds supported: ${L.length}\nItems decided by residents: ${L.reduce((a,x)=>a+x.decided,0)}\nItems rehomed: ${r} (~${(r*2.1).toFixed(0)} kg diverted)\nPaid to residents: S$${L.reduce((a,x)=>a+x.earn,0)}`;navigator.clipboard.writeText(txt).then(()=>toast('Report copied'),()=>toast('Copy was blocked here'))},
+ scat:c=>{SCAT=c;rShop()},
+ open:id=>{OPEN=+id;rShop()},
+ close:()=>{OPEN=null;$('#layer').innerHTML=''}
+};
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-a="close"]')&&!e.target.closest('[data-stop] [data-a]'))return;const b=e.target.closest('[data-a]');if(!b)return;if(b.tagName==='A')return;const s=b.dataset.a,i=s.indexOf(':');const a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);if(ACT[a]){e.preventDefault();ACT[a](v,b)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&OPEN)ACT.close();if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click()});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='photo'&&el.files&&el.files[0])handlePhoto(el.files[0]);
+ if(el.id==='lang'){S.lang=el.value;save();rApp()}
+ if(el.dataset.sel){const id=+el.dataset.sel;F.sel=el.checked?[...F.sel,id]:F.sel.filter(x=>x!==id)}
+ if(el.dataset.acc){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL);h.access[+el.dataset.acc]=el.checked;if(h.live)save();rConsole()}});
+document.addEventListener('input',e=>{if(e.target.id==='notes')NOTES[SEL]=e.target.value});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='nameform'){const v=$('#nm').value.trim();if(v){F.cur.name=v;F.cur.cat=catOf(v);F.cur.sure=null;F.screen='q1';rApp()}}
+ if(f.id==='goalform'){const v=$('#goalin').value.trim();if(!v)return;if(SEL==='H-0142'){S.goal=v;save()}else HH.find(x=>x.id===SEL).goal=v;rConsole();toast('Goal set')}
+ if(f.id==='clearform'){f.reset();toast('Saved for the demo. Nothing was sent.')}});
+const VIEWS={app:rApp,console:rConsole,shop:rShop,how:rHow};
+function route(){const v=(location.hash||'#app').slice(1),k=VIEWS[v]?v:'app';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==k);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));if(k!=='shop'){OPEN=null;$('#layer').innerHTML=''}VIEWS[k]();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
