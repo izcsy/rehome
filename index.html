@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, dignified, plain-spoken; written for an elderly resident first, a caseworker second.
-   IDEA: the luggage / parcel tag. Every belonging gets a tag the owner chooses: Keep, Later, New home, Recycle.
+   IDEA: the luggage / parcel tag. Every belonging gets a tag the owner chooses: Keep, Rehome, Decide later.
    PICTURE: a top-down HDB floor plan whose door-to-kitchen path clears as decisions are made.
    COLOUR and TYPE: deep teal field, kraft-paper tags, one coral accent; Atkinson Hyperlegible (made for low vision).
    LAYOUT: app inside a phone on the left, demo notes on the right; console and shop are full-width work surfaces. */
@@ -184,40 +184,59 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 .appband{padding:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.facts{grid-template-columns:1fr}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.path-on{transition:stroke-dasharray .8s ease}}
+.mk{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:0;color:var(--kink);background:var(--kraft);border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.why i{font-style:normal;font-size:13px;font-weight:700;background:var(--soft);color:var(--teal2);border-radius:6px;padding:2px 8px}
+.fit{float:right;font-size:13px;font-weight:700;color:var(--cink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.wanted{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wanted div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.wanted h3{font-size:18px;margin:2px 0 6px}
+.feed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.feed .row:first-child{border-top:0}
+.arrow{color:var(--cink);font-weight:700}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.pcard h3{font-size:24px;margin:10px 0 4px}.pcard ul{padding-left:18px;margin:12px 0 16px;flex:1}.pcard li{margin-bottom:6px}
+.pcard a{font-weight:700;color:var(--cink)}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.sec h2{font-size:26px}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.also div{border-left:4px solid var(--kraft);padding:4px 0 4px 16px}
+@media(max-width:900px){.cols,.wanted,.also{grid-template-columns:1fr}}
+@media(max-width:600px){nav{flex-basis:100%;margin:0 -6px 8px}.hd{gap:6px;padding-top:8px}.kpis div:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="hd">
-  <a class="logo" href="#app"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 13 15 3l12 10v14H3z" fill="#EAD8B5"/><circle cx="15" cy="13" r="2.6" fill="#0F3D3E"/><path d="M15 15.6V22" stroke="#D9502C" stroke-width="2.6" stroke-linecap="round"/></svg>ReHome</a>
-  <nav aria-label="Views"><a href="#app">Resident app</a><a href="#console">Caseworker console</a><a href="#shop">Thrift shop</a><a href="#how">How it works</a></nav>
+  <a class="logo" href="#decide"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 13 15 3l12 10v14H3z" fill="#EAD8B5"/><circle cx="15" cy="13" r="2.6" fill="#0F3D3E"/><path d="M15 15.6V22" stroke="#D9502C" stroke-width="2.6" stroke-linecap="round"/></svg>ReHome</a>
+  <nav aria-label="Pillars"><a href="#decide">Decide</a><a href="#rehome">Rehome</a><a href="#coordinate">Coordinate</a><a href="#pitch">Pitch</a></nav>
 </div></header>
 
 <main>
-<section data-view="app" class="band appband" style="background:var(--soft)">
+<section data-view="decide" class="band appband" style="background:var(--soft)">
   <div class="wrap stage">
     <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
     <div class="notes">
-      <span class="pill">Resident app · sample household</span>
+      <span class="pill">Decide · AI sorting assistant</span>
       <h1 style="margin-top:12px">One item at a time, at her own pace.</h1>
-      <p>Mdm Tan, 72, was referred by her caseworker. Between visits she uses ReHome to look at one belonging, answer three gentle questions and tag it herself. Nothing leaves the flat unless she chooses it.</p>
+      <p>Mdm Tan, 72, was referred by her caseworker. Between visits she uses ReHome on her phone. Nothing leaves the flat unless she chooses it.</p>
       <ul>
-        <li><b>Look at one item</b> and upload a photo of anything. The recogniser runs on the device, so the photo is never uploaded.</li>
-        <li>The four tags never force a choice: <i>Decide later</i> is always a good answer.</li>
-        <li>Switch to 中文, Melayu or தமிழ், make the text bigger, or have questions read aloud.</li>
-        <li>Then open the <a href="#console">Caseworker console</a>: Mdm Tan's path, mood and decisions update there.</li>
+        <li><b>Photograph one item.</b> AI identifies and categorises it on the phone itself; the photo is never uploaded.</li>
+        <li><b>Gentle questions</b> about how often she uses it and what it means to her.</li>
+        <li><b>She chooses:</b> Keep, Rehome or Decide later. Decide later is always a good answer.</li>
+        <li>Choose <b>Rehome</b> and she sees <a href="#rehome">smart matches</a>. Book a collection and it lands in <a href="#coordinate">Coordinate</a>.</li>
       </ul>
+      <p class="note" style="font-size:15px"><b>Also in the app:</b> a private Memory capsule for things passed on, and AI translation into 中文, Melayu and தமிழ், with bigger text and read-aloud.</p>
       <button class="ghost" data-a="reset">Reset the demo</button>
-      <p class="mute" style="font-size:14px;margin-top:16px">Names, numbers and households are made up for the demo. Translations are a draft for native speakers to check.</p>
+      <p class="mute" style="font-size:14px;margin-top:16px">Names, organisations, numbers and households are made up for the demo. Translations are a draft for native speakers to check.</p>
     </div>
   </div>
 </section>
-
-<section data-view="console" class="band" hidden><div class="wrap" id="vConsole"></div></section>
-<section data-view="shop" hidden id="vShop"></section>
-<section data-view="how" hidden id="vHow"></section>
+<section data-view="rehome" hidden id="vRehome"></section>
+<section data-view="coordinate" class="band" hidden><div class="wrap" id="vCoord"></div></section>
+<section data-view="pitch" hidden id="vPitch"></section>
 </main>
-<footer><div class="wrap">ReHome · prototype for AIG 2026 · sample data throughout · no real people, listings or prices.</div></footer>
+<footer><div class="wrap">ReHome · prototype for AIG 2026 · sample data throughout · no real people, organisations, listings or prices.</div></footer>
 <div id="layer"></div>
 
 <script>
@@ -247,38 +266,67 @@ const pic=i=>i.img?`<img src="${esc(i.img)}" alt="">`:art(i.art);
 
 /* translations (draft) */
 const T={
-en:{hi:'Good morning, Mdm Tan',goal_t:"This week's small goal",goal:'Clear the path from the door to the kitchen',path:'{n}% of the path is clear',look:'Look at one item',look_s:"Take a photo. You don't have to decide today.",things:'My things',colls:'Collections',mems:'Memories',call:'Talk to Priya, my caseworker',feel:'How are you feeling today?',moods:['Upset','Worried','Tired','Okay','Calm'],scan_s:'Take a photo of one thing near the path. Just one.',photo:'Take or choose a photo',samples:'Or try one of these',looking:'Looking closely…',looks:'This looks like',notright:'Not quite? Pick or type the name',right:"Yes, that's it",justsave:'Just record it for now',q1:'When did you last use it?',q1o:['This month','This year','Longer ago',"I'm not sure"],q2:'Does it still work?',q2o:['Yes','Partly','No',"I don't know"],q3:'How do you feel about it?',q3o:['I still use it','It reminds me of someone','I might need it one day',"I'm ready to let it go"],decide:'What would you like to do?',choice:"It's your choice. There's no wrong answer.",keep:'Keep',later:'Decide later',rehome:'Give it a new home',recycle:'Recycle',keep_s:'Give it one place to live',later_s:"We'll ask again only if you want",rehome_s:'Sell or give to someone who needs it',recycle_s:'For things that are broken or unsafe',sug:'A gentle suggestion',route:'How should it find a new home?',sell:'Sell it, you keep 70%',donate:'Give it to someone who needs it',mem_t:'Add a memory (optional)',mem_s:'Where did it come from? Who does it remind you of?',save:'Save',another:'Look at another item',book:'Book a collection',home:'Home',notoday:'Not today, save for later',qof:'Question {a} of {b}',read:'Read aloud',saved:'Saved'},
-zh:{hi:'陈女士，早安',goal_t:'本周小目标',goal:'清出从大门到厨房的通道',path:'通道已清出 {n}%',look:'看看一件物品',look_s:'拍张照片。今天不必做决定。',things:'我的物品',colls:'收取安排',mems:'回忆',call:'联系我的社工 Priya',feel:'您今天感觉怎么样？',moods:['难过','担心','累','还好','平静'],scan_s:'拍一件通道附近的物品，一件就好。',photo:'拍照或选择照片',samples:'或试试这些',looking:'正在辨认……',looks:'这看起来像',notright:'不对？请选择或输入名称',right:'对，就是它',justsave:'先记录下来',q1:'您上次用它是什么时候？',q1o:['这个月','今年','更久以前','不确定'],q2:'它还能用吗？',q2o:['能用','部分能用','不能用','不知道'],q3:'您对它有什么感觉？',q3o:['我还在用','它让我想起某个人','也许有一天会用到','我准备放手了'],decide:'您想怎么做？',choice:'由您决定，没有错误的答案。',keep:'留着',later:'以后再决定',rehome:'给它找新家',recycle:'回收',keep_s:'给它一个固定的位置',later_s:'只有您愿意时我们才会再问',rehome_s:'出售或送给有需要的人',recycle_s:'适合已损坏或不安全的物品',sug:'温和的建议',route:'怎样为它找新家？',sell:'出售，您得 70%',donate:'送给有需要的人',mem_t:'留下一段回忆（可选）',mem_s:'它从哪里来？让您想起谁？',save:'保存',another:'再看一件',book:'预约收取',home:'首页',notoday:'今天先不，以后再说',qof:'第 {a} 题，共 {b} 题',read:'朗读',saved:'已保存'},
-ms:{hi:'Selamat pagi, Puan Tan',goal_t:'Matlamat kecil minggu ini',goal:'Kosongkan laluan dari pintu ke dapur',path:'{n}% laluan sudah kosong',look:'Lihat satu barang',look_s:'Ambil gambar. Tak perlu buat keputusan hari ini.',things:'Barang saya',colls:'Kutipan',mems:'Kenangan',call:'Hubungi Priya, pekerja sosial saya',feel:'Apa perasaan anda hari ini?',moods:['Sedih','Risau','Penat','Okey','Tenang'],scan_s:'Ambil gambar satu barang berhampiran laluan. Satu sahaja.',photo:'Ambil atau pilih gambar',samples:'Atau cuba salah satu ini',looking:'Sedang meneliti…',looks:'Ini kelihatan seperti',notright:'Tidak tepat? Pilih atau taip namanya',right:'Ya, betul',justsave:'Rekod dahulu',q1:'Bila kali terakhir anda gunakannya?',q1o:['Bulan ini','Tahun ini','Lebih lama','Tidak pasti'],q2:'Adakah ia masih berfungsi?',q2o:['Ya','Sebahagian','Tidak','Tidak tahu'],q3:'Apa perasaan anda tentangnya?',q3o:['Saya masih guna','Ia mengingatkan saya pada seseorang','Mungkin perlu suatu hari nanti','Saya sedia melepaskannya'],decide:'Apa yang anda mahu buat?',choice:'Pilihan anda. Tiada jawapan yang salah.',keep:'Simpan',later:'Fikir kemudian',rehome:'Beri rumah baharu',recycle:'Kitar semula',keep_s:'Beri ia satu tempat tetap',later_s:'Kami tanya lagi hanya jika anda mahu',rehome_s:'Jual atau beri kepada yang memerlukan',recycle_s:'Untuk barang rosak atau tidak selamat',sug:'Cadangan lembut',route:'Bagaimana ia patut dapat rumah baharu?',sell:'Jual, anda dapat 70%',donate:'Beri kepada yang memerlukan',mem_t:'Tambah kenangan (pilihan)',mem_s:'Dari mana asalnya? Siapa yang anda teringat?',save:'Simpan',another:'Lihat barang lain',book:'Tempah kutipan',home:'Utama',notoday:'Bukan hari ini, simpan dahulu',qof:'Soalan {a} daripada {b}',read:'Baca kuat',saved:'Disimpan'},
-ta:{hi:'காலை வணக்கம், திருமதி டான்',goal_t:'இந்த வாரத்தின் சிறிய இலக்கு',goal:'வாசலில் இருந்து சமையலறை வரை வழியைத் திறக்கவும்',path:'வழியின் {n}% தெளிவாக உள்ளது',look:'ஒரு பொருளைப் பாருங்கள்',look_s:'ஒரு படம் எடுங்கள். இன்றே முடிவெடுக்க வேண்டியதில்லை.',things:'என் பொருட்கள்',colls:'சேகரிப்பு',mems:'நினைவுகள்',call:'என் சமூகப் பணியாளர் பிரியாவிடம் பேசுங்கள்',feel:'இன்று நீங்கள் எப்படி உணர்கிறீர்கள்?',moods:['வருத்தம்','கவலை','சோர்வு','பரவாயில்லை','அமைதி'],scan_s:'வழிக்கு அருகில் உள்ள ஒரு பொருளைப் படம் எடுங்கள்.',photo:'படம் எடுங்கள் அல்லது தேர்ந்தெடுங்கள்',samples:'அல்லது இவற்றில் ஒன்றை முயற்சிக்கவும்',looking:'கவனமாகப் பார்க்கிறது…',looks:'இது இப்படித் தெரிகிறது',notright:'சரியில்லையா? பெயரைத் தேர்ந்தெடுக்கவும் அல்லது எழுதவும்',right:'ஆம், அதுதான்',justsave:'இப்போதைக்குப் பதிவு செய்யுங்கள்',q1:'கடைசியாக எப்போது இதைப் பயன்படுத்தினீர்கள்?',q1o:['இந்த மாதம்','இந்த ஆண்டு','நீண்ட காலத்துக்கு முன்','தெரியவில்லை'],q2:'இது இன்னும் வேலை செய்கிறதா?',q2o:['ஆம்','ஓரளவு','இல்லை','தெரியாது'],q3:'இதைப் பற்றி எப்படி உணர்கிறீர்கள்?',q3o:['நான் இன்னும் பயன்படுத்துகிறேன்','இது ஒருவரை நினைவூட்டுகிறது','ஒருநாள் தேவைப்படலாம்','விட்டுக்கொடுக்கத் தயார்'],decide:'என்ன செய்ய விரும்புகிறீர்கள்?',choice:'உங்கள் தேர்வு. தவறான பதில் இல்லை.',keep:'வைத்துக்கொள்',later:'பிறகு முடிவு செய்',rehome:'புதிய வீடு கொடு',recycle:'மறுசுழற்சி',keep_s:'இதற்கு ஒரு நிரந்தர இடம் கொடுங்கள்',later_s:'நீங்கள் விரும்பினால் மட்டுமே மீண்டும் கேட்போம்',rehome_s:'விற்கவும் அல்லது தேவைப்படுபவருக்குக் கொடுக்கவும்',recycle_s:'உடைந்த அல்லது பாதுகாப்பற்ற பொருட்களுக்கு',sug:'ஒரு மென்மையான பரிந்துரை',route:'இது எப்படிப் புதிய வீட்டைப் பெற வேண்டும்?',sell:'விற்கவும், உங்களுக்கு 70%',donate:'தேவைப்படுபவருக்குக் கொடுங்கள்',mem_t:'ஒரு நினைவைச் சேர்க்கவும் (விருப்பம்)',mem_s:'இது எங்கிருந்து வந்தது? யாரை நினைவூட்டுகிறது?',save:'சேமி',another:'இன்னொரு பொருளைப் பாருங்கள்',book:'சேகரிப்பை முன்பதிவு செய்யுங்கள்',home:'முகப்பு',notoday:'இன்று வேண்டாம், பிறகு பார்க்கலாம்',qof:'கேள்வி {a} / {b}',read:'உரக்கப் படி',saved:'சேமிக்கப்பட்டது'}};
+en:{hi:'Good morning, Mdm Tan',goal_t:"This week's small goal",goal:'Clear the path from the door to the kitchen',path:'{n}% of the path is clear',look:'Look at one item',look_s:"Take a photo. You don't have to decide today.",things:'My things',colls:'Collections',mems:'Memory capsule',call:'Talk to Priya, my caseworker',feel:'How are you feeling today?',moods:['Upset','Worried','Tired','Okay','Calm'],scan_s:'Take a photo of one thing near the path. Just one.',photo:'Take or choose a photo',samples:'Or try one of these',looking:'Looking closely…',looks:'This looks like',notright:'Not quite? Pick or type the name',right:"Yes, that's it",justsave:'Just record it for now',q1:'When did you last use it?',q1o:['This month','This year','Longer ago',"I'm not sure"],q2:'Does it still work?',q2o:['Yes','Partly','No',"I don't know"],q3:'How do you feel about it?',q3o:['I still use it','It reminds me of someone','I might need it one day',"I'm ready to let it go"],decide:'What would you like to do?',choice:"It's your choice. There's no wrong answer.",keep:'Keep',later:'Decide later',rehome:'Rehome',keep_s:'Give it one place to live',later_s:"We'll ask again only if you want",rehome_s:'Give it a new home with someone who wants it',sug:'A gentle suggestion',match_t:'Who would love it',match_s:'Matched to your item. You choose.',pick:'Choose this',mem_t:'Add it to your memory capsule (optional)',mem_s:'Where did it come from? Who does it remind you of?',save:'Save',another:'Look at another item',book:'Book a collection',home:'Home',notoday:'Not today, save for later',qof:'Question {a} of {b}',read:'Read aloud',saved:'Saved'},
+zh:{hi:'陈女士，早安',goal_t:'本周小目标',goal:'清出从大门到厨房的通道',path:'通道已清出 {n}%',look:'看看一件物品',look_s:'拍张照片。今天不必做决定。',things:'我的物品',colls:'收取安排',mems:'回忆胶囊',call:'联系我的社工 Priya',feel:'您今天感觉怎么样？',moods:['难过','担心','累','还好','平静'],scan_s:'拍一件通道附近的物品，一件就好。',photo:'拍照或选择照片',samples:'或试试这些',looking:'正在辨认……',looks:'这看起来像',notright:'不对？请选择或输入名称',right:'对，就是它',justsave:'先记录下来',q1:'您上次用它是什么时候？',q1o:['这个月','今年','更久以前','不确定'],q2:'它还能用吗？',q2o:['能用','部分能用','不能用','不知道'],q3:'您对它有什么感觉？',q3o:['我还在用','它让我想起某个人','也许有一天会用到','我准备放手了'],decide:'您想怎么做？',choice:'由您决定，没有错误的答案。',keep:'留着',later:'以后再决定',rehome:'转赠新家',keep_s:'给它一个固定的位置',later_s:'只有您愿意时我们才会再问',rehome_s:'送给真正需要它的人',sug:'温和的建议',match_t:'谁会需要它',match_s:'为您的物品配对，由您决定。',pick:'选这个',mem_t:'放进回忆胶囊（可选）',mem_s:'它从哪里来？让您想起谁？',save:'保存',another:'再看一件',book:'预约收取',home:'首页',notoday:'今天先不，以后再说',qof:'第 {a} 题，共 {b} 题',read:'朗读',saved:'已保存'},
+ms:{hi:'Selamat pagi, Puan Tan',goal_t:'Matlamat kecil minggu ini',goal:'Kosongkan laluan dari pintu ke dapur',path:'{n}% laluan sudah kosong',look:'Lihat satu barang',look_s:'Ambil gambar. Tak perlu buat keputusan hari ini.',things:'Barang saya',colls:'Kutipan',mems:'Kapsul kenangan',call:'Hubungi Priya, pekerja sosial saya',feel:'Apa perasaan anda hari ini?',moods:['Sedih','Risau','Penat','Okey','Tenang'],scan_s:'Ambil gambar satu barang berhampiran laluan. Satu sahaja.',photo:'Ambil atau pilih gambar',samples:'Atau cuba salah satu ini',looking:'Sedang meneliti…',looks:'Ini kelihatan seperti',notright:'Tidak tepat? Pilih atau taip namanya',right:'Ya, betul',justsave:'Rekod dahulu',q1:'Bila kali terakhir anda gunakannya?',q1o:['Bulan ini','Tahun ini','Lebih lama','Tidak pasti'],q2:'Adakah ia masih berfungsi?',q2o:['Ya','Sebahagian','Tidak','Tidak tahu'],q3:'Apa perasaan anda tentangnya?',q3o:['Saya masih guna','Ia mengingatkan saya pada seseorang','Mungkin perlu suatu hari nanti','Saya sedia melepaskannya'],decide:'Apa yang anda mahu buat?',choice:'Pilihan anda. Tiada jawapan yang salah.',keep:'Simpan',later:'Fikir kemudian',rehome:'Beri rumah baharu',keep_s:'Beri ia satu tempat tetap',later_s:'Kami tanya lagi hanya jika anda mahu',rehome_s:'Beri kepada seseorang yang mahukannya',sug:'Cadangan lembut',match_t:'Siapa yang memerlukannya',match_s:'Dipadankan untuk barang anda. Anda yang pilih.',pick:'Pilih ini',mem_t:'Simpan dalam kapsul kenangan (pilihan)',mem_s:'Dari mana asalnya? Siapa yang anda teringat?',save:'Simpan',another:'Lihat barang lain',book:'Tempah kutipan',home:'Utama',notoday:'Bukan hari ini, simpan dahulu',qof:'Soalan {a} daripada {b}',read:'Baca kuat',saved:'Disimpan'},
+ta:{hi:'காலை வணக்கம், திருமதி டான்',goal_t:'இந்த வாரத்தின் சிறிய இலக்கு',goal:'வாசலில் இருந்து சமையலறை வரை வழியைத் திறக்கவும்',path:'வழியின் {n}% தெளிவாக உள்ளது',look:'ஒரு பொருளைப் பாருங்கள்',look_s:'ஒரு படம் எடுங்கள். இன்றே முடிவெடுக்க வேண்டியதில்லை.',things:'என் பொருட்கள்',colls:'சேகரிப்பு',mems:'நினைவுப் பெட்டகம்',call:'என் சமூகப் பணியாளர் பிரியாவிடம் பேசுங்கள்',feel:'இன்று நீங்கள் எப்படி உணர்கிறீர்கள்?',moods:['வருத்தம்','கவலை','சோர்வு','பரவாயில்லை','அமைதி'],scan_s:'வழிக்கு அருகில் உள்ள ஒரு பொருளைப் படம் எடுங்கள்.',photo:'படம் எடுங்கள் அல்லது தேர்ந்தெடுங்கள்',samples:'அல்லது இவற்றில் ஒன்றை முயற்சிக்கவும்',looking:'கவனமாகப் பார்க்கிறது…',looks:'இது இப்படித் தெரிகிறது',notright:'சரியில்லையா? பெயரைத் தேர்ந்தெடுக்கவும் அல்லது எழுதவும்',right:'ஆம், அதுதான்',justsave:'இப்போதைக்குப் பதிவு செய்யுங்கள்',q1:'கடைசியாக எப்போது இதைப் பயன்படுத்தினீர்கள்?',q1o:['இந்த மாதம்','இந்த ஆண்டு','நீண்ட காலத்துக்கு முன்','தெரியவில்லை'],q2:'இது இன்னும் வேலை செய்கிறதா?',q2o:['ஆம்','ஓரளவு','இல்லை','தெரியாது'],q3:'இதைப் பற்றி எப்படி உணர்கிறீர்கள்?',q3o:['நான் இன்னும் பயன்படுத்துகிறேன்','இது ஒருவரை நினைவூட்டுகிறது','ஒருநாள் தேவைப்படலாம்','விட்டுக்கொடுக்கத் தயார்'],decide:'என்ன செய்ய விரும்புகிறீர்கள்?',choice:'உங்கள் தேர்வு. தவறான பதில் இல்லை.',keep:'வைத்துக்கொள்',later:'பிறகு முடிவு செய்',rehome:'புதிய வீடு கொடு',keep_s:'இதற்கு ஒரு நிரந்தர இடம் கொடுங்கள்',later_s:'நீங்கள் விரும்பினால் மட்டுமே மீண்டும் கேட்போம்',rehome_s:'இதை விரும்பும் ஒருவருக்குக் கொடுங்கள்',sug:'ஒரு மென்மையான பரிந்துரை',match_t:'இது யாருக்குத் தேவை',match_s:'உங்கள் பொருளுக்குப் பொருத்தமானவை. நீங்களே தேர்வு செய்யுங்கள்.',pick:'இதைத் தேர்ந்தெடு',mem_t:'நினைவுப் பெட்டகத்தில் சேர்க்கவும் (விருப்பம்)',mem_s:'இது எங்கிருந்து வந்தது? யாரை நினைவூட்டுகிறது?',save:'சேமி',another:'இன்னொரு பொருளைப் பாருங்கள்',book:'சேகரிப்பை முன்பதிவு செய்யுங்கள்',home:'முகப்பு',notoday:'இன்று வேண்டாம், பிறகு பார்க்கலாம்',qof:'கேள்வி {a} / {b}',read:'உரக்கப் படி',saved:'சேமிக்கப்பட்டது'}};
 const LANGS=[['en','English'],['zh','中文'],['ms','Melayu'],['ta','தமிழ்']];
 const VOICE={en:'en-SG',zh:'zh-CN',ms:'ms-MY',ta:'ta-IN'};
+
+/* organisations that accept items (sample, fictional) */
+const ORGS=[
+ {id:'o1',name:'Kampong Care Pantry',kind:'Charity',area:'Ang Mo Kio',km:1.2,cats:['Kitchen','Household item'],need:'Kitchenware for families moving into rental flats',asked:2},
+ {id:'o2',name:'Silver Threads Senior Centre',kind:'Eldercare',area:'Bishan',km:3.4,cats:['Electronics','Décor & vintage','Furniture'],need:'Fans, radios and chairs for the activity room',asked:5},
+ {id:'o3',name:'Little Readers Corner',kind:'Children',area:'Yishun',km:5.1,cats:['Paper','Toys'],need:'Picture books and simple toys',asked:1},
+ {id:'o4',name:'Fix-It Sunday',kind:'Repair café',area:'Toa Payoh',km:4.0,cats:['Electronics','Kitchen','Furniture'],broken:true,need:'Appliances to repair and pass on',asked:9},
+ {id:'o6',name:'Fresh Start Homes',kind:'Charity',area:'Bedok',km:9.8,cats:['Furniture','Kitchen','Clothing & bags','Electronics'],need:'Household basics for families leaving shelters',asked:3},
+ {id:'o5',name:'Green Loop',kind:'Recycling',area:'Islandwide',km:0,cats:'*',broken:true,need:'Paper, metal and e-waste, recycled properly',asked:0},
+ {id:'sell',name:'ReHome Thrift (Carousell & Shopee)',kind:'Resale',area:'Online',km:0,cats:['Kitchen','Electronics','Furniture','Clothing & bags','Décor & vintage','Toys'],need:'Sold under our shop name. 70% goes to you.',asked:0}];
+const org=id=>ORGS.find(o=>o.id===id);
+const PRICE={Kitchen:[8,20],Electronics:[15,40],Furniture:[30,80],'Clothing & bags':[10,30],'Décor & vintage':[12,35],Paper:[0,0],Toys:[5,15],'Household item':[5,15]};
+function matches(it){const broken=it.works===2;
+ const L=ORGS.map(o=>{
+  if(o.cats!=='*'&&!o.cats.includes(it.cat))return null;
+  if(broken&&!o.broken)return null;
+  if(!broken&&o.id==='o5'&&it.cat!=='Paper')return null;
+  if(o.id==='sell'&&(broken||it.works===3&&it.cat==='Electronics'))return null;
+  let s=55;const why=[];
+  if(o.cats!=='*'){s+=15;why.push('Takes '+it.cat.toLowerCase())}
+  if(o.id==='sell'){const r=PRICE[it.cat]||[5,15];s+=r[1]>=30?16:4;why.push(`About S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)} to you`)}
+  if(o.asked){s+=Math.max(0,12-o.asked);why.push(`Asked ${o.asked} day${o.asked>1?'s':''} ago`)}
+  if(o.km){s+=Math.max(0,10-o.km);why.push(o.km+' km away')}
+  if(broken){s+=15;why.push(o.kind==='Recycling'?'Recycled properly':'Will repair it')}
+  return {o,s:Math.min(97,Math.round(s)),why}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,3);
+ return L.length?L:[{o:org('o5'),s:70,why:['Takes anything','Recycled properly']}];
+}
+const fit=s=>s>=85?'Strong match':s>=72?'Good match':'Possible match';
 
 /* state */
 const dayStr=d=>d.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'});
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
-const DEC={keep:'var(--keep)',later:'var(--later)',rehome:'var(--rehome)',recycle:'var(--recycle)'};
-const DECN={keep:'Keep',later:'Decide later',rehome:'New home',recycle:'Recycle'};
-const PRICE={Kitchen:[8,20],Electronics:[15,40],Furniture:[30,80],'Clothing & bags':[10,30],'Décor & vintage':[12,35],Paper:[0,0],Toys:[5,15],'Household item':[5,15]};
+const DEC={keep:'var(--keep)',later:'var(--later)',rehome:'var(--rehome)'};
+const DECN={keep:'Keep',later:'Decide later',rehome:'Rehome'};
 const seed=()=>({lang:'en',big:false,goal:null,access:[true,false,true,true,false],moodToday:null,
  moods:[3,2,3,4,2,3,3,4,3,4,4,3,4],nextId:8,
  items:[
-  {id:1,name:'Old newspapers',cat:'Paper',art:'papers',decision:'recycle',status:'collected',zone:'path'},
-  {id:2,name:'Electric fan',cat:'Electronics',art:'fan',decision:'rehome',route:'sell',status:'collecting',zone:'path',memory:'Kept us cool through the 1997 haze.'},
+  {id:1,name:'Old newspapers',cat:'Paper',art:'papers',decision:'rehome',match:'o5',works:0,status:'delivered',zone:'path'},
+  {id:2,name:'Electric fan',cat:'Electronics',art:'fan',decision:'rehome',match:'o2',works:0,status:'collecting',zone:'path',memory:'Kept us cool through the 1997 haze.'},
   {id:3,name:'Teapot',cat:'Kitchen',art:'teapot',decision:'keep',status:'home',zone:'path',memory:"My mother's. It stays."},
   {id:4,name:'Transistor radio',cat:'Electronics',art:'radio',decision:'later',status:'home',zone:'path'},
   {id:5,name:'Handbag',cat:'Clothing & bags',art:'bag',decision:'later',status:'home',zone:'path'},
-  {id:6,name:'Blue-and-white vase',cat:'Décor & vintage',art:'vase',decision:'rehome',route:'donate',status:'collecting',zone:'path',memory:'Bought in Chinatown in 1988 for our new flat.'},
+  {id:6,name:'Blue-and-white vase',cat:'Décor & vintage',art:'vase',decision:'rehome',match:'sell',works:0,status:'collecting',zone:'path',memory:'Bought in Chinatown in 1988 for our new flat.'},
   {id:7,name:'Wok',cat:'Kitchen',art:'wok',decision:'keep',status:'home',zone:'path'}],
  colls:[{id:1,method:'contactless',date:dayStr(addDays(1)),slot:'9–11am',items:[2,6],stage:1}]});
-let S=null;try{S=JSON.parse(localStorage.getItem('rehome-v2'))}catch(e){}
+let S=null;try{S=JSON.parse(localStorage.getItem('rehome-v3'))}catch(e){}
 if(!S||!Array.isArray(S.items))S=seed();
-const save=()=>{try{localStorage.setItem('rehome-v2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('rehome-v3',JSON.stringify(S))}catch(e){}};
 const F={screen:'home',cur:null,ans:{},sel:null,method:'contactless',date:0,slot:'9–11am'};
 const t=k=>(T[S.lang]&&T[S.lang][k])??T.en[k];
 const goalText=()=>S.goal||t('goal');
 const pathPct=()=>Math.min(100,Math.round(S.items.filter(i=>i.zone==='path'&&i.decision!=='later').length/10*100));
 let toastT;function toast(m){$('#layer').innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('#layer').innerHTML='',2400)}
+const METHOD={contactless:'Contactless',assisted:'Assisted',dropoff:'Drop off'};
+const CST=['Booked','Collector assigned','On the way','Collected','Delivered to its new home'];
 
 /* floor plan picture */
 const ROOMS=[['Kitchen',10,10,110,80],['Bath',120,10,60,80],['Bedroom',180,10,130,110],['Entry',10,90,60,110],['Living',70,90,110,110],['Store',180,120,130,80]];
@@ -303,12 +351,12 @@ function plan({pct=null,cir=null}={}){
 /* image recognition (MobileNet, runs in the browser) */
 const MAP=[[/teapot|coffeepot|frying pan|wok|dutch oven|crock pot|mixing bowl|soup bowl|cup|coffee mug|water jug|pitcher|measuring cup|spatula|ladle|plate|toaster|microwave|caldron|strainer|saltshaker|tray|espresso maker|waffle iron|rotisserie|beer glass|goblet/i,'Kitchen'],
 [/electric fan|television|monitor|screen|laptop|notebook|desktop computer|radio|cassette|cd player|tape player|ipod|cellular telephone|dial telephone|remote control|loudspeaker|joystick|mouse|computer keyboard|hand blower|iron|vacuum|digital clock|digital watch|reflex camera|polaroid camera|projector|printer|space heater|washer|refrigerator|sewing machine|modem|hard disc|switch/i,'Electronics'],
-[/folding chair|rocking chair|barber chair|throne|studio couch|desk|dining table|wardrobe|chiffonier|file|bookcase|china cabinet|four-poster|cradle|crib|park bench|medicine chest|entertainment center|chest|bassinet/i,'Furniture'],
-[/backpack|purse|mailbag|wallet|suit|jersey|sweatshirt|cardigan|trench coat|fur coat|kimono|jean|miniskirt|running shoe|sandal|clog|cowboy boot|loafer|umbrella|sunglass|cowboy hat|sombrero|bow tie|apron|abaya|poncho|sock|bonnet|stole|wool|velvet|handkerchief/i,'Clothing & bags'],
-[/vase|table lamp|lampshade|wall clock|analog clock|hourglass|candle|piggy bank|pot|mask|chime|gong|pinwheel|quilt|tray|window shade|bell|cup|pedestal|stupa|totem/i,'Décor & vintage'],
-[/book jacket|comic book|binder|envelope|crossword|menu|carton|paper towel|toilet tissue|packet|plastic bag|pop bottle|water bottle|beer bottle|wine bottle|can opener/i,'Paper'],
-[/teddy|jigsaw|ball|toy|puck|kite|rubber eraser|yo-yo/i,'Toys']];
-const NAMES={notebook:'Laptop',carton:'Cardboard box','studio couch':'Sofa',chiffonier:'Chest of drawers',file:'Filing cabinet',purse:'Handbag',jean:'Jeans',Loafer:'Shoes','hand blower':'Hair dryer',screen:'Television',monitor:'Computer screen','pop bottle':'Plastic bottle','water bottle':'Plastic bottle',caldron:'Cooking pot',pot:'Flower pot',mailbag:'Shoulder bag','analog clock':'Clock','wall clock':'Wall clock','book jacket':'Book','packet':'Packaging','teddy':'Soft toy','crock pot':'Slow cooker','dial telephone':'Old telephone','cellular telephone':'Mobile phone','desktop computer':'Computer'};
+[/folding chair|rocking chair|barber chair|throne|studio couch|desk|dining table|wardrobe|chiffonier|file|bookcase|china cabinet|four-poster|cradle|crib|park bench|medicine chest|entertainment center|chest|bassinet|chair|sofa|table/i,'Furniture'],
+[/backpack|purse|mailbag|wallet|suit|jersey|sweatshirt|cardigan|trench coat|fur coat|kimono|jean|miniskirt|running shoe|sandal|clog|cowboy boot|loafer|umbrella|sunglass|cowboy hat|sombrero|bow tie|apron|abaya|poncho|sock|bonnet|stole|wool|velvet|handkerchief|bag|shoe|shirt|dress/i,'Clothing & bags'],
+[/vase|table lamp|lampshade|wall clock|analog clock|hourglass|candle|piggy bank|pot|mask|chime|gong|pinwheel|quilt|window shade|bell|pedestal|stupa|totem|clock|lamp/i,'Décor & vintage'],
+[/book|comic|binder|envelope|crossword|menu|carton|paper|toilet tissue|packet|newspaper|magazine/i,'Paper'],
+[/teddy|jigsaw|ball|toy|puck|kite|yo-yo|doll/i,'Toys']];
+const NAMES={notebook:'Laptop',carton:'Cardboard box','studio couch':'Sofa',chiffonier:'Chest of drawers',file:'Filing cabinet',purse:'Handbag',jean:'Jeans',Loafer:'Shoes','hand blower':'Hair dryer',screen:'Television',monitor:'Computer screen','pop bottle':'Plastic bottle','water bottle':'Plastic bottle',caldron:'Cooking pot',pot:'Flower pot',mailbag:'Shoulder bag','analog clock':'Clock','wall clock':'Wall clock','book jacket':'Book',packet:'Packaging',teddy:'Soft toy','crock pot':'Slow cooker','dial telephone':'Old telephone','cellular telephone':'Mobile phone','desktop computer':'Computer'};
 const nice=l=>NAMES[l]||l.charAt(0).toUpperCase()+l.slice(1);
 const catOf=l=>{for(const [re,c] of MAP)if(re.test(l))return c;return 'Household item'};
 let MODEL=null,CLASSES=null;
@@ -335,13 +383,13 @@ async function handlePhoto(file){
  try{
   const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
   const img=new Image();img.src=url;await img.decode();
-  F.cur={name:'',cat:'Household item',img:shrink(img,360),guesses:[]};F.ans={};F.screen='found';F.busy=t('looking');rApp();
+  F.cur={name:'',cat:'Household item',img:shrink(img,360),guesses:[]};F.ans={};F.revisit=null;F.screen='found';F.busy=t('looking');rApp();
   try{const g=await classify(img);F.cur.guesses=g;if(g[0]){F.cur.name=g[0].name;F.cur.cat=g[0].cat;F.cur.sure=g[0].p}}catch(e){F.cur.err=true}
  }catch(e){F.cur={name:'',cat:'Household item',art:'box',guesses:[],err:true};F.screen='found'}
  F.busy=null;rApp();
 }
 
-/* resident app screens */
+/* DECIDE: resident app screens */
 const SAMPLES={clock:['Wall clock','Décor & vintage'],chair:['Rattan chair','Furniture'],umbrella:['Umbrella','Clothing & bags'],papers:['Old newspapers','Paper'],books:['Picture books','Paper'],wok:['Wok','Kitchen']};
 const ICAM='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const top=(back)=>`<div class="tb">${back?`<button class="back" data-a="go:${back}">← ${back==='home'?t('home'):'Back'}</button>`:'<b style="color:var(--teal2)">ReHome</b>'}<div class="tbr"><select id="lang" aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}"${S.lang===k?' selected':''}>${n}</option>`).join('')}</select><button class="sq" data-a="big" aria-pressed="${S.big}" aria-label="Bigger text">A+</button></div></div>`;
@@ -350,13 +398,14 @@ const qscreen=(n)=>{const o=t('q'+n+'o');return `${top(n===1?'found':'q'+(n-1))}
  <h2 class="q" id="qtext">${t('q'+n)}</h2>
  <div class="opts">${o.map((x,i)=>`<button class="opt" data-a="ans:${n}:${i}">${x}</button>`).join('')}</div>
  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><button class="link" data-a="dec:later">${t('notoday')}</button><button class="chip" data-a="speak">${t('read')}</button></div>`};
-function suggestion(){const a=F.ans;if(a[3]===0||a[1]===0)return 'keep';if(a[2]===2&&a[3]===3)return 'recycle';if(a[3]===3)return 'rehome';return 'later'}
+function suggestion(){const a=F.ans;if(a[3]===0||a[1]===0)return 'keep';if(a[3]===3)return 'rehome';return 'later'}
+const statusText=i=>i.status==='collecting'?'collection booked':i.status==='collected'?'collected':i.status==='delivered'?'at its new home':'';
 const SCREENS={
-home:()=>{const p=pathPct(),nx=S.colls.find(c=>c.stage<4),n=S.items.filter(i=>i.status!=='collected'&&i.status!=='sold').length;
+home:()=>{const p=pathPct(),nx=S.colls.find(c=>c.stage<4),n=S.items.filter(i=>i.status==='home').length;
  return `${top()}<h1 class="hi">${t('hi')}</h1><p class="mute" style="margin:2px 0 0">${dayStr(new Date())}</p>
  <section class="card goal"><p class="lbl">${t('goal_t')}</p><h2>${esc(goalText())}</h2>${plan({pct:p})}<p class="pp"><b>${t('path').replace('{n}',p)}</b></p></section>
  <button class="big-btn" data-a="go:scan">${ICAM}<span><b>${t('look')}</b><small>${t('look_s')}</small></span></button>
- <div class="tiles"><button data-a="go:items"><b>${n}</b><span>${t('things')}</span></button><button data-a="go:track"><b>${nx?esc(nx.date.split(',')[0]):'–'}</b><span>${t('colls')}</span></button><button data-a="go:memories"><b>${S.items.filter(i=>i.decision==='rehome').length}</b><span>${t('mems')}</span></button></div>
+ <div class="tiles"><button data-a="go:items"><b>${n}</b><span>${t('things')}</span></button><button data-a="go:track"><b>${nx?esc(nx.date.split(',')[0]):'–'}</b><span>${t('colls')}</span></button><button data-a="go:memories"><b>${S.items.filter(i=>i.memory).length}</b><span>${t('mems')}</span></button></div>
  <section class="card"><p class="lbl">${t('feel')}</p><div class="chips">${t('moods').map((m,i)=>`<button class="chip${S.moodToday===i+1?' on':''}" data-a="mood:${i+1}">${m}</button>`).join('')}</div></section>
  <button class="ghost wide" data-a="call">${t('call')}</button>${F.call?`<p class="note">Priya Raman, caseworker · 6123 4567 (sample number). She sees your progress before each visit, never your photos.</p>`:''}`},
 scan:()=>`${top('home')}<h1 class="hi">${t('look')}</h1><p>${t('scan_s')}</p>
@@ -376,78 +425,119 @@ found:()=>{const c=F.cur;if(!c)return SCREENS.scan();
 q1:()=>qscreen(1),q2:()=>qscreen(2),q3:()=>qscreen(3),
 decide:()=>{const sg=suggestion();return `${top('q3')}<div style="display:flex;gap:12px;align-items:center"><div class="thumb">${pic(F.cur)}</div><b>${esc(F.cur.name)}</b></div>
  <h2 class="q">${t('decide')}</h2><p style="margin-top:-8px">${t('choice')}</p>
- <div class="tags">${['keep','later','rehome','recycle'].map(d=>`${d===sg?`<p class="sug">${t('sug')}</p>`:''}<button class="tag" style="--c:${DEC[d]}" data-a="dec:${d}"><b>${t(d)}</b><small>${t(d+'_s')}</small></button>`).join('')}</div>
- ${sg==='later'&&F.ans[3]===1?`<p class="note">Some people keep a photo and the story instead of the object. You can add one in Memories, whatever you choose.</p>`:''}
+ <div class="tags">${['keep','rehome','later'].map(d=>`${d===sg?`<p class="sug">${t('sug')}</p>`:''}<button class="tag" style="--c:${DEC[d]}" data-a="dec:${d}"><b>${t(d)}</b><small>${t(d+'_s')}</small></button>`).join('')}</div>
+ ${F.ans[3]===1?`<p class="note">Some people keep a photo and the story instead of the object. You can add one to your memory capsule, whatever you choose.</p>`:''}
  ${F.ans[3]===2&&F.ans[1]===2?`<p class="note">If you needed one again, could you borrow it or get one easily? No need to answer now.</p>`:''}`},
-route:()=>{const ok=F.cur.cat!=='Paper'&&F.ans[2]!==2,r=PRICE[F.cur.cat]||PRICE['Household item'];return `${top('decide')}<h2 class="q">${t('route')}</h2><div class="mth">
- ${ok?`<button data-a="route:sell"><b>${t('sell')}</b><small>Similar items sell for S$${r[0]}–${r[1]}. You'd get about S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)}. You approve the price first.</small></button>`:''}
- <button data-a="route:donate"><b>${t('donate')}</b><small>Goes to a partner charity or a family that asked for one.</small></button></div>
- ${ok?'':'<p class="note">Selling works best for things that still work. This one can still go to someone who can repair or reuse it.</p>'}`},
+match:()=>{const M=matches(F.cur);return `${top('decide')}<div style="display:flex;gap:12px;align-items:center"><div class="thumb">${pic(F.cur)}</div><b>${esc(F.cur.name)}</b></div>
+ <h2 class="q">${t('match_t')}</h2><p style="margin-top:-8px">${t('match_s')}</p>
+ <div class="mth">${M.map(m=>`<button data-a="match:${m.o.id}"><span class="fit">${fit(m.s)}</span><span class="mk">${m.o.kind}</span><b>${esc(m.o.name)}</b><small>${esc(m.o.need)}</small><span class="why">${m.why.map(w=>`<i>${esc(w)}</i>`).join('')}</span></button>`).join('')}</div>
+ <p class="note">Your name and address are never shared. ${M.some(m=>m.o.id==='sell')?'Nothing is sold until you approve the price.':''}</p>`},
 memory:()=>`${top('decide')}<div class="hero-item" style="aspect-ratio:16/9">${pic(F.cur)}</div><h2 class="q">${t('mem_t')}</h2><p class="mute" style="margin-top:-10px">${t('mem_s')}</p>
  <textarea id="memtext" placeholder="Bought for our first flat…"></textarea>
  <button class="primary wide" style="margin-top:12px" data-a="savemem">${t('save')}</button>`,
-saved:()=>{const i=F.last,d=i.decision,r=PRICE[i.cat]||[5,15];
- const msg={keep:"Kept. That's a decision too. Giving it one home spot keeps the path clear.",later:"Saved for later. We'll only bring it up again if you want to.",rehome:i.route==='sell'?`It will find a new home. When it sells you'll get about S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)}.`:'It will go to someone who needs it.',recycle:"We'll make sure it's recycled properly, not just thrown away."}[d];
- return `${top('home')}<div class="hero-item" style="aspect-ratio:16/9">${pic(i)}</div><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span><h2 class="q" style="margin-top:10px">${t('saved')}: ${esc(i.name)}</h2><p>${msg}</p>
+saved:()=>{const i=F.last,d=i.decision,o=org(i.match),r=PRICE[i.cat]||[5,15];
+ const msg={keep:"Kept. That's a decision too. Giving it one home spot keeps the path clear.",later:"Saved for later. We'll only bring it up again if you want to.",
+  rehome:o?(o.id==='sell'?`Matched for resale. When it sells you get about S$${Math.round(r[0]*.7)}–${Math.round(r[1]*.7)}.`:`Matched with ${o.name}. They asked for things like this.`):'It will find a new home.'}[d];
+ return `${top('home')}<div class="hero-item" style="aspect-ratio:16/9">${pic(i)}</div><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span><h2 class="q" style="margin-top:10px">${t('saved')}: ${esc(i.name)}</h2><p>${esc(msg)}</p>
  <div class="card goal" style="padding:12px">${plan({pct:pathPct()})}<p class="pp"><b>${t('path').replace('{n}',pathPct())}</b></p></div>
- <div style="display:grid;gap:10px"><button class="primary" data-a="go:scan">${t('another')}</button>${d==='rehome'||d==='recycle'?`<button class="ghost" data-a="go:collect">${t('book')}</button>`:''}<button class="link" data-a="go:home">${t('home')}</button></div>`},
-items:()=>{const g=['later','keep','rehome','recycle'];return `${top('home')}<h1 class="hi">${t('things')}</h1>
- ${g.map(d=>{const L=S.items.filter(i=>i.decision===d);if(!L.length)return '';return `<h3 style="margin:20px 0 6px;font-size:1em"><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span> <span class="mute">${L.length}</span></h3>`+L.map(i=>`<div class="row"><div class="thumb">${pic(i)}</div><div class="grow"><b>${esc(i.name)}</b><br><small class="mute">${esc(i.cat)}${i.status==='collecting'?' · collection booked':i.status==='collected'?' · collected':i.status==='sold'?' · found a new home':''}</small></div>${d==='later'?`<button class="chip" data-a="revisit:${i.id}">Look again</button>`:''}</div>`).join('')}).join('')}`},
-collect:()=>{const el=S.items.filter(i=>(i.decision==='rehome'||i.decision==='recycle')&&i.status==='home');if(!F.sel)F.sel=el.map(i=>i.id);
+ <div style="display:grid;gap:10px"><button class="primary" data-a="go:scan">${t('another')}</button>${d==='rehome'?`<button class="ghost" data-a="go:collect">${t('book')}</button>`:''}<button class="link" data-a="go:home">${t('home')}</button></div>`},
+items:()=>{const g=['later','keep','rehome'];return `${top('home')}<h1 class="hi">${t('things')}</h1>
+ ${g.map(d=>{const L=S.items.filter(i=>i.decision===d);if(!L.length)return '';return `<h3 style="margin:20px 0 6px;font-size:1em"><span class="tchip" style="--c:${DEC[d]}">${t(d)}</span> <span class="mute">${L.length}</span></h3>`+L.map(i=>{const o=org(i.match),st=statusText(i);return `<div class="row"><div class="thumb">${pic(i)}</div><div class="grow"><b>${esc(i.name)}</b><br><small class="mute">${o?'→ '+esc(o.name):esc(i.cat)}${st?' · '+st:''}</small></div>${d==='later'?`<button class="chip" data-a="revisit:${i.id}">Look again</button>`:''}</div>`}).join('')}).join('')}`},
+collect:()=>{const el=S.items.filter(i=>i.decision==='rehome'&&i.status==='home');if(!F.sel)F.sel=el.map(i=>i.id);
  const M=[['contactless','Contactless','Put the bag just inside your door. The collector rings, you pass it out. No one comes in.'],['assisted','Assisted','A collector you have met before helps carry bulky things. They only take what is tagged.'],['dropoff','Drop off','Bring small items to your nearest community centre collection point.']];
  return `${top('home')}<h1 class="hi">${t('book')}</h1>
- ${el.length?`<p class="lbl" style="margin-top:14px">Items going</p>${el.map(i=>`<label class="row chk"><input type="checkbox" data-sel="${i.id}"${F.sel.includes(i.id)?' checked':''}><div class="thumb">${pic(i)}</div><span class="grow"><b>${esc(i.name)}</b><br><small class="mute">${t(i.decision)}</small></span></label>`).join('')}
+ ${el.length?`<p class="lbl" style="margin-top:14px">Items going</p>${el.map(i=>`<label class="row chk"><input type="checkbox" data-sel="${i.id}"${F.sel.includes(i.id)?' checked':''}><div class="thumb">${pic(i)}</div><span class="grow"><b>${esc(i.name)}</b><br><small class="mute">→ ${esc(org(i.match)?.name||'new home')}</small></span></label>`).join('')}
  <p class="lbl" style="margin-top:16px">How</p><div class="mth">${M.map(m=>`<button class="${F.method===m[0]?'on':''}" data-a="method:${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
  <p class="lbl" style="margin-top:16px">When</p><div class="chips">${[1,2,3,4,5].map(n=>`<button class="chip${F.date===n?' on':''}" data-a="date:${n}">${dayStr(addDays(n))}</button>`).join('')}</div>
  <div class="chips" style="margin-top:8px">${['9–11am','2–4pm','6–8pm'].map(s=>`<button class="chip${F.slot===s?' on':''}" data-a="slot:${s}">${s}</button>`).join('')}</div>
- ${F.method==='contactless'?'<p class="note">Please keep bags inside until the collector rings. Corridors must stay clear for fire safety.</p>':''}
- <button class="primary wide" style="margin-top:12px" data-a="confirm">Confirm collection</button>`:`<p>Nothing is waiting to be collected. Items you tag <b>${t('rehome')}</b> or <b>${t('recycle')}</b> will show up here.</p><button class="primary wide" data-a="go:scan">${t('look')}</button>`}
+ <p class="note">Your collector sees your block and time window. Your unit number is shown to them one hour before, then hidden again.${F.method==='contactless'?' Please keep bags inside until they ring: corridors must stay clear for fire safety.':''}</p>
+ <button class="primary wide" style="margin-top:4px" data-a="confirm">Confirm collection</button>`:`<p>Nothing is waiting to be collected. Items you tag <b>${t('rehome')}</b> will show up here.</p><button class="primary wide" data-a="go:scan">${t('look')}</button>`}
  ${S.colls.length?`<button class="link" data-a="go:track">See booked collections</button>`:''}`},
-track:()=>{const ST=['Booked','Collector assigned','On the way','Collected','Found a new home'];
- return `${top('home')}<h1 class="hi">${t('colls')}</h1>${S.colls.length?S.colls.slice().reverse().map(c=>`<section class="card"><p class="lbl">${esc(c.date)} · ${esc(c.slot)} · ${esc({contactless:'Contactless',assisted:'Assisted',dropoff:'Drop off'}[c.method])}</p>
+track:()=>`${top('home')}<h1 class="hi">${t('colls')}</h1>${S.colls.length?S.colls.slice().reverse().map(c=>`<section class="card"><p class="lbl">${esc(c.date)} · ${esc(c.slot)} · ${METHOD[c.method]}</p>
  <div class="chips" style="gap:6px">${c.items.map(id=>{const i=S.items.find(x=>x.id===id);return i?`<span class="thumb" style="width:44px;height:44px" title="${esc(i.name)}">${pic(i)}</span>`:''}).join('')}</div>
  ${c.stage>=1&&c.stage<3?'<p class="note">Your collector: <b>Ahmad R.</b> Ask for code <b>4831</b> at the door.</p>':''}
- <ol class="tl">${ST.map((s,i)=>`<li class="${i<c.stage?'done':i===c.stage?'now':''}">${s}</li>`).join('')}</ol>
- ${c.stage<4?`<button class="chip" data-a="adv:${c.id}">Demo: next update</button>`:''}</section>`).join(''):`<p>No collections yet.</p><button class="primary wide" data-a="go:collect">${t('book')}</button>`}`},
-memories:()=>{const L=S.items.filter(i=>i.decision==='rehome');return `${top('home')}<h1 class="hi">${t('mems')}</h1><p class="mute">Things you passed on, and what they meant. Only you can see this page.</p>
- ${L.length?L.map(i=>`<section class="card mem"><div class="thumb">${pic(i)}</div><div><b>${esc(i.name)}</b>${i.memory?`<q>${esc(i.memory)}</q>`:'<br>'}<small class="mute">${i.status==='sold'?'Found a new home':i.status==='collected'?'On its way to a new home':'Waiting for collection'}</small></div></section>`).join(''):'<p>Nothing here yet.</p>'}`}
+ ${c.stage>=3?`<p class="note"><b>Confirmed:</b> ${c.items.length} item${c.items.length>1?'s':''} collected by Ahmad R.${c.stage>=4?' Everything has reached its new home. Thank you.':''}</p>`:''}
+ <ol class="tl">${CST.map((s,i)=>`<li class="${i<c.stage?'done':i===c.stage?'now':''}">${s}</li>`).join('')}</ol>
+ ${c.stage<4?`<button class="chip" data-a="adv:${c.id}">Demo: next update</button>`:''}</section>`).join(''):`<p>No collections yet.</p><button class="primary wide" data-a="go:collect">${t('book')}</button>`}`,
+memories:()=>{const L=S.items.filter(i=>i.memory||i.decision==='rehome');return `${top('home')}<h1 class="hi">${t('mems')}</h1><p class="mute">Photos and stories of your things, kept even after they're passed on. Only you can see this.</p>
+ ${L.length?L.map(i=>`<section class="card mem"><div class="thumb">${pic(i)}</div><div><b>${esc(i.name)}</b>${i.memory?`<q>${esc(i.memory)}</q>`:'<br>'}<small class="mute">${i.decision==='keep'?'Kept at home':i.status==='delivered'?'Now with '+esc(org(i.match)?.name||'a new home'):i.status==='home'?'Waiting to be collected':'On its way to '+esc(org(i.match)?.name||'a new home')}</small></div></section>`).join(''):'<p>Nothing here yet.</p>'}`}
 };
-function rApp(){const p=$('#phone');p.classList.toggle('big',!!S.big);const s=$('#screen');s.innerHTML=(SCREENS[F.screen]||SCREENS.home)();s.scrollTop=0;document.documentElement.lang=S.lang==='zh'?'zh':S.lang}
+function rApp(){$('#phone').classList.toggle('big',!!S.big);const s=$('#screen');s.innerHTML=(SCREENS[F.screen]||SCREENS.home)();s.scrollTop=0;document.documentElement.lang=S.lang}
 function commit(dec){const c=F.cur;let it;
- if(F.revisit){it=S.items.find(i=>i.id===F.revisit);Object.assign(it,{decision:dec,route:c.route,memory:c.memory||it.memory})}
- else{it={id:S.nextId++,name:c.name||'Something',cat:c.cat||'Household item',art:c.art,img:c.img,decision:dec,route:c.route,memory:c.memory,status:'home',zone:'path'};S.items.push(it)}
+ if(F.revisit){it=S.items.find(i=>i.id===F.revisit);Object.assign(it,{decision:dec,match:c.match,works:c.works,memory:c.memory||it.memory})}
+ else{it={id:S.nextId++,name:c.name||'Something',cat:c.cat||'Household item',art:c.art,img:c.img,decision:dec,match:c.match,works:c.works,memory:c.memory,status:'home',zone:'path'};S.items.push(it)}
  F.last=it;F.revisit=null;F.sel=null;save();F.screen='saved';rApp()}
 
-/* caseworker console */
+/* REHOME: smart matching */
+const FEED=[{art:'chair',item:'Rattan armchair',from:'Bedok',to:'o6',when:'2 days ago'},{art:'books',item:'Picture books ×12',from:'Toa Payoh',to:'o3',when:'3 days ago'},{art:'wok',item:'Wok',from:'Jurong West',to:'o1',when:'4 days ago'},{art:'radio',item:'Transistor radio',from:'Tampines',to:'o4',when:'5 days ago'},{art:'clock',item:'Wall clock',from:'Tampines',to:'sell',when:'6 days ago'}];
+const SHOP=[
+ {id:1,name:'Enamel teapot, 1970s',price:18,cat:'Kitchen',art:'teapot',cond:'Good, small chip on the lid',ch:'Carousell',story:'Made Sunday tea for one family for forty years.'},
+ {id:2,name:'Rattan armchair',price:45,cat:'Furniture',art:'chair',cond:'Very good, re-woven arm',ch:'Carousell',story:'From a flat in the east that is making room for a walking frame.'},
+ {id:3,name:'Table fan, 3-speed',price:22,cat:'Electronics',art:'fan',cond:'Tested and working',ch:'Shopee',story:'Safety-checked by our electrician partner before listing.'},
+ {id:4,name:'Transistor radio',price:35,cat:'Vintage',art:'radio',cond:'Works, crackles on AM',ch:'Carousell',story:'Restored by volunteers at a repair café.'},
+ {id:5,name:'Blue-and-white vase',price:28,cat:'Décor',art:'vase',cond:'Excellent',ch:'Carousell',story:'Bought in Chinatown in 1988 for a brand-new flat.'},
+ {id:6,name:'Leather handbag',price:30,cat:'Bags',art:'bag',cond:'Good, worn handles',ch:'Shopee',story:'Cleaned and conditioned by volunteers.'},
+ {id:8,name:'Wall clock',price:20,cat:'Vintage',art:'clock',cond:'New battery fitted',ch:'Carousell',story:'Kept time in a living room in the north-east.'},
+ {id:9,name:'Folding umbrella',price:6,cat:'Bags',art:'umbrella',cond:'Good',ch:'Shopee',story:'Barely used. Ready for the next monsoon.'}];
+let SCAT='All',OPEN=null;
+function liveFeed(){return S.items.filter(i=>i.decision==='rehome'&&i.match).slice().reverse().map(i=>({it:i,item:i.name,from:'Ang Mo Kio',to:i.match,when:i.status==='delivered'?'delivered':i.status==='home'?'waiting for collection':'collection booked',live:true}))}
+function rRehome(){const feed=[...liveFeed(),...FEED],cats=['All',...new Set(SHOP.map(s=>s.cat))],L=SHOP.filter(s=>SCAT==='All'||s.cat===SCAT);
+ const cnt=id=>feed.filter(f=>f.to===id).length;
+ $('#vRehome').innerHTML=`<div class="band shophero"><div class="wrap" style="display:block"><span class="pill" style="background:var(--card)">Rehome · smart matching</span>
+ <h1 style="margin:14px 0;max-width:22ch">Every item goes to someone who asked for it</h1>
+ <p style="font-size:17px;max-width:62ch;color:var(--ink)">Charities and community groups post what they need. When a resident chooses <b>Rehome</b>, ReHome matches the item by category, condition and distance. Working items with resale value can be sold through Carousell and Shopee instead; broken ones go to repair or proper recycling.</p></div></div>
+ <div class="band"><div class="wrap"><div class="cols"><div><div class="sec"><h2>Wanted now</h2><span class="mute" style="font-size:14px">Posted by partner organisations (sample)</span></div>
+ <div class="wanted">${ORGS.filter(o=>o.id!=='sell').map(o=>`<div><span class="mk">${o.kind}</span><h3>${esc(o.name)}</h3><p style="margin:0 0 8px">${esc(o.need)}</p><small class="mute">${esc(o.area)}${o.asked?` · posted ${o.asked} day${o.asked>1?'s':''} ago`:''}</small><div class="why"><i>${cnt(o.id)} matched</i>${o.cats==='*'?'<i>Takes anything</i>':o.cats.slice(0,2).map(c=>`<i>${esc(c)}</i>`).join('')}</div></div>`).join('')}</div></div>
+ <div><div class="sec"><h2>Recent matches</h2><span class="mute" style="font-size:14px">No names, only the town</span></div>
+ <div class="feed">${feed.slice(0,8).map(f=>`<div class="row"><div class="thumb">${f.it?pic(f.it):art(f.art)}</div><div class="grow"><b>${esc(f.item)}</b> <span class="arrow">→</span> ${esc(org(f.to).name)}<br><small class="mute">From a home in ${esc(f.from)} · ${esc(f.when)}</small></div>${f.live?'<span class="tchip" style="--c:var(--coral)">Live</span>':''}</div>`).join('')}</div>
+ <p class="mute" style="font-size:14px">Rows marked Live come from the Decide tab.</p></div></div></div></div>
+ <div class="band" style="background:var(--soft)"><div class="wrap"><div class="sec"><div><h2 style="font-size:clamp(26px,3vw,36px)">Resale through platforms people already use</h2><p style="margin:6px 0 0;max-width:62ch">Listed on Carousell and Shopee under one shop name, so no resident's identity or address is ever shown. 70% of each sale goes back to the person who owned it.</p></div></div>
+ <div class="chips scroll" style="flex-wrap:nowrap;margin-top:12px">${cats.map(c=>`<button class="chip${SCAT===c?' on':''}" style="flex:none" data-a="scat:${c}">${c}</button>`).join('')}</div>
+ <div class="grid">${L.map(s=>`<button class="prod" data-a="open:${s.id}"><div class="pic">${art(s.art)}</div><div class="bd"><h3>${s.name}</h3><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="price">S$${s.price}</span><span class="ch">${s.ch}</span></div><small class="mute">${s.cond}</small></div></button>`).join('')}</div></div></div>`;
+ if(OPEN){const s=SHOP.find(x=>x.id===OPEN);$('#layer').innerHTML=`<div class="drawer" data-a="close"><div data-stop="1" role="dialog" aria-label="${s.name}"><button class="back" data-a="close">× Close</button><div class="hero-item" style="aspect-ratio:1">${art(s.art)}</div><h2 style="font-size:30px">${s.name}</h2><p class="price" style="margin:8px 0">S$${s.price}</p><p><b>Condition:</b> ${s.cond}<br><b>Category:</b> ${s.cat}</p><p class="note">${s.story}</p><p class="mute" style="font-size:14px">S$${(s.price*.7).toFixed(2)} goes to the previous owner. S$${(s.price*.3).toFixed(2)} covers collection, cleaning and listing.</p><a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${s.ch==='Shopee'?'https://shopee.sg':'https://www.carousell.sg'}">Buy on ${s.ch}</a></div></div>`}}
+
+/* COORDINATE: organisation console */
 const STAGES=['Engage','Open paths','Rehome','Maintain'];
 const ACCESS=['Front door opens fully','Clear path to the bed','Stove and sink usable','Toilet and shower usable','Window reachable (fire escape)'];
 const HH=[
- {id:'H-0117',name:'Mr Lim K.',age:68,area:'Bedok',stage:2,cir:[4,2,5,3,4,6],decided:41,rehomed:18,earn:142,moods:[3,4,4,3,4,4,5,4,4,4,5,4,4,5],access:[true,true,true,true,false],goal:'Clear the bedroom floor around the bed',next:'Thu 10 Dec',flag:''},
- {id:'H-0151',name:'Mdm Rahmah B.',age:75,area:'Woodlands',stage:0,cir:[7,5,7,6,6,8],decided:6,rehomed:1,earn:0,moods:[2,2,3,0,0,2,3,0,0,0,0,0,0,0],access:[false,false,true,true,false],goal:'Get to know the app with Priya',next:'Tue 8 Dec',flag:'Has not opened the app in 7 days'},
- {id:'H-0098',name:'Mr Rajan P.',age:81,area:'Toa Payoh',stage:3,cir:[2,1,3,2,2,3],decided:132,rehomed:64,earn:516,moods:[4,4,5,4,4,3,4,4,4,5,4,4,3,3],access:[true,true,true,true,true],goal:'Keep the living room table clear',next:'Mon 14 Dec',flag:'14 new items in 2 weeks: possible re-accumulation'},
- {id:'H-0163',name:'Mdm Wong L.',age:66,area:'Jurong West',stage:1,cir:[6,4,8,5,5,7],decided:19,rehomed:7,earn:38,moods:[3,3,2,3,3,4,3,3,2,3,3,3,4,3],access:[true,false,false,true,false],goal:'Make the stove usable again',next:'Wed 9 Dec',flag:''},
- {id:'H-0129',name:'Mr Ho C.',age:79,area:'Tampines',stage:2,cir:[3,3,5,6,3,4],decided:58,rehomed:22,earn:201,moods:[4,3,4,4,3,4,4,3,4,4,4,3,4,4],access:[false,true,true,true,true],goal:'Move the corridor rack back inside',next:'Fri 11 Dec',flag:'Town council reported a rack in the common corridor'}];
+ {id:'H-0117',name:'Mr Lim K.',age:68,area:'Bedok',stage:2,cir:[4,2,5,3,4,6],decided:41,rehomed:18,earn:142,moods:[3,4,4,3,4,4,5,4,4,4,5,4,4,5],access:[true,true,true,true,false],goal:'Clear the bedroom floor around the bed',next:'Thu',flag:''},
+ {id:'H-0151',name:'Mdm Rahmah B.',age:75,area:'Woodlands',stage:0,cir:[7,5,7,6,6,8],decided:6,rehomed:1,earn:0,moods:[2,2,3,0,0,2,3,0,0,0,0,0,0,0],access:[false,false,true,true,false],goal:'Get to know the app with Priya',next:'Tue',flag:'Has not opened the app in 7 days'},
+ {id:'H-0098',name:'Mr Rajan P.',age:81,area:'Toa Payoh',stage:3,cir:[2,1,3,2,2,3],decided:132,rehomed:64,earn:516,moods:[4,4,5,4,4,3,4,4,4,5,4,4,3,3],access:[true,true,true,true,true],goal:'Keep the living room table clear',next:'Mon',flag:'14 new items in 2 weeks: possible re-accumulation'},
+ {id:'H-0163',name:'Mdm Wong L.',age:66,area:'Jurong West',stage:1,cir:[6,4,8,5,5,7],decided:19,rehomed:7,earn:38,moods:[3,3,2,3,3,4,3,3,2,3,3,3,4,3],access:[true,false,false,true,false],goal:'Make the stove usable again',next:'Wed',flag:''},
+ {id:'H-0129',name:'Mr Ho C.',age:79,area:'Tampines',stage:2,cir:[3,3,5,6,3,4],decided:58,rehomed:22,earn:201,moods:[4,3,4,4,3,4,4,3,4,4,4,3,4,4],access:[false,true,true,true,true],goal:'Move the corridor rack back inside',next:'Fri',flag:'Town council reported a rack in the common corridor'}];
+const OCOLL=[
+ {hh:'Mr Lim K.',d:0,slot:'2–4pm',method:'assisted',items:'Rattan armchair, 2 bags of clothes',to:'o6',who:'Ahmad R.',stage:2},
+ {hh:'Mr Rajan P.',d:1,slot:'9–11am',method:'contactless',items:'Picture books ×12',to:'o3',who:'Mei L.',stage:1},
+ {hh:'Mdm Wong L.',d:2,slot:'10am–1pm',method:'dropoff',items:'Wok, kettle',to:'o1',who:'',stage:0},
+ {hh:'Mr Ho C.',d:4,slot:'6–8pm',method:'assisted',items:'Corridor rack, table fan',to:'o4',who:'',stage:0}];
 function tanHH(){const p=pathPct(),D=S.items.filter(i=>i.decision!=='later'),base=[5,3,6,6,5,7];
  const cir=base.map((v,i)=>i===0||i===3?Math.max(2,v-Math.round(p/30)):i===4?Math.max(2,v-Math.round(p/50)):v);
  const m=S.moods.slice(-13).concat([S.moodToday||0]);
  const flag=S.moodToday&&S.moodToday<=2?'Felt '+T.en.moods[S.moodToday-1].toLowerCase()+' today: consider a call':p>=100?'Weekly goal reached: set the next one':'';
- return {id:'H-0142',name:'Mdm Tan S.',age:72,area:'Ang Mo Kio',stage:p>=60?2:1,cir,decided:D.length,rehomed:S.items.filter(i=>i.decision==='rehome').length,earn:S.items.filter(i=>i.status==='sold'&&i.route==='sell').length*14,moods:m,access:S.access,goal:goalText(),next:'Mon 7 Dec',flag,live:true,pct:p}}
+ return {id:'H-0142',name:'Mdm Tan S.',age:72,area:'Ang Mo Kio',stage:p>=60?2:1,cir,decided:D.length,rehomed:S.items.filter(i=>i.decision==='rehome').length,earn:S.items.filter(i=>i.status==='delivered'&&i.match==='sell').length*14,moods:m,access:S.access,goal:goalText(),next:'Mon',flag,live:true,pct:p}}
+function allColls(){const live=S.colls.map(c=>({hh:'Mdm Tan S.',date:c.date,slot:c.slot,method:c.method,items:c.items.map(id=>S.items.find(i=>i.id===id)?.name).filter(Boolean).join(', '),to:[...new Set(c.items.map(id=>S.items.find(i=>i.id===id)?.match).filter(Boolean))],who:c.stage>=1?'Ahmad R.':'',stage:c.stage,ref:'t'+c.id,live:true}));
+ const other=OCOLL.map((c,i)=>({...c,date:dayStr(addDays(c.d)),to:[c.to],ref:'o'+i}));
+ return [...live,...other].filter(c=>c.stage<4).concat([...live,...other].filter(c=>c.stage>=4))}
 let SEL='H-0142';const NOTES={};
-function rConsole(){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL)||L[0];
+function rCoord(){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL)||L[0],C=allColls();
  const tot=L.reduce((a,x)=>({d:a.d+x.decided,r:a.r+x.rehomed,e:a.e+x.earn}),{d:0,r:0,e:0});
  const checkins=L.reduce((a,x)=>a+x.moods.slice(-7).filter(v=>v>0).length,0);
- const decs=h.live?['keep','later','rehome','recycle'].map(d=>[d,S.items.filter(i=>i.decision===d).length]):[['keep',Math.round(h.decided*.35)],['later',Math.round(h.decided*.15)],['rehome',h.rehomed],['recycle',Math.max(0,h.decided-Math.round(h.decided*.5)-h.rehomed)]];
- const dsum=decs.reduce((a,x)=>a+x[1],0)||1;
- $("#vConsole").innerHTML=`<span class="pill">Caseworker console · Priya Raman (sample)</span>
- <h1 style="font-size:clamp(32px,4vw,46px);margin-top:12px;max-width:24ch">${L.filter(x=>x.flag).length} households need a look this week</h1>
- <div class="kpis"><div><b>${L.length}</b><span>Active households</span></div><div><b>${tot.d}</b><span>Items decided by residents</span></div><div><b>${tot.r}</b><span>Items rehomed</span></div><div><b>${checkins}</b><span>Mood check-ins, last 7 days</span></div><div><b>S$${tot.e}</b><span>Paid out to residents</span></div></div>
- <div class="cgrid"><div><table class="stack"><thead><tr><th>Household</th><th>Stage</th><th>Worst room</th><th class="num">Decided</th><th>Needs attention</th></tr></thead><tbody>
- ${L.map(x=>`<tr class="${x.id===SEL?'sel':''}" data-a="hh:${x.id}" tabindex="0"><td><b>${esc(x.name)}</b><br><small class="mute">${x.age} · ${esc(x.area)}</small></td><td>${STAGES[x.stage]}</td><td><div class="bar" title="${Math.max(...x.cir)}/9"><i style="width:${Math.max(...x.cir)/9*100}%"></i></div></td><td class="num">${x.decided}</td><td class="flag">${esc(x.flag)}</td></tr>`).join('')}
+ const decs=h.live?['keep','later','rehome'].map(d=>[d,S.items.filter(i=>i.decision===d).length]):[['keep',Math.round(h.decided*.4)],['later',Math.round(h.decided*.15)],['rehome',h.rehomed]];
+ const dsum=decs.reduce((a,x)=>a+x[1],0)||1,open=C.filter(c=>c.stage<4).length;
+ $('#vCoord').innerHTML=`<span class="pill">Coordinate · for social service agencies and charities</span>
+ <h1 style="font-size:clamp(32px,4vw,46px);margin-top:12px;max-width:26ch">${open} collections to run this week, ${L.filter(x=>x.flag).length} households need a look</h1>
+ <div class="kpis"><div><b>${L.length}</b><span>Households supported</span></div><div><b>${open}</b><span>Open collections</span></div><div><b>${tot.r}</b><span>Items rehomed</span></div><div><b>${checkins}</b><span>Mood check-ins, last 7 days</span></div><div><b>S$${tot.e}</b><span>Paid out to residents</span></div></div>
+ <div class="sec"><h2>Collections</h2><span class="mute" style="font-size:14px">Collectors see the block and window; unit numbers unlock an hour before</span></div>
+ <table class="stack"><thead><tr><th>Household</th><th>When</th><th>How</th><th>Items and destination</th><th>Collector</th><th>Status</th></tr></thead><tbody>
+ ${C.map(c=>`<tr><td><b>${esc(c.hh)}</b>${c.live?' <span class="tchip" style="--c:var(--coral)">Live</span>':''}</td><td style="white-space:nowrap">${esc(c.date.split(',')[0])}, ${esc(c.date.split(', ')[1]||'')}<br><small class="mute">${esc(c.slot)}</small></td><td>${METHOD[c.method]}</td><td>${esc(c.items)}<br><small class="mute">→ ${c.to.map(x=>esc(org(x)?.name||'')).join(', ')}</small></td><td>${c.who?esc(c.who):c.method==='dropoff'?'<span class="mute">Not needed</span>':`<button class="chip" data-a="assign:${c.ref}">Assign</button>`}</td><td><b style="font-size:14px">${CST[c.stage]}</b>${c.stage<4?`<br><button class="link" style="padding:4px 0;min-height:0" data-a="cadv:${c.ref}">Mark next step</button>`:''}</td></tr>`).join('')}
  </tbody></table>
- <section class="panel" style="margin-top:24px"><h3 style="margin-top:0">Impact report for funders</h3><p class="mute" style="font-size:15px;margin-top:0">What a family service centre or CSR sponsor receives each month. Estimates use 2.1 kg per rehomed item.</p>
+ <div class="cgrid" style="margin-top:32px"><div><div class="sec"><h2>Households</h2></div><table class="stack"><thead><tr><th>Household</th><th>Stage</th><th>Worst room</th><th class="num">Decided</th><th>Needs attention</th></tr></thead><tbody>
+ ${L.map(x=>`<tr class="${x.id===SEL?'sel':''}" data-a="hh:${x.id}" tabindex="0" style="cursor:pointer"><td><b>${esc(x.name)}</b><br><small class="mute">${x.age} · ${esc(x.area)}</small></td><td>${STAGES[x.stage]}</td><td><div class="bar" title="${Math.max(...x.cir)}/9"><i style="width:${Math.max(...x.cir)/9*100}%"></i></div></td><td class="num">${x.decided}</td><td class="flag">${esc(x.flag)}</td></tr>`).join('')}
+ </tbody></table>
+ <section class="panel" style="margin-top:24px"><h3 style="margin-top:0">Impact report for funders</h3><p class="mute" style="font-size:15px;margin-top:0">What an agency or CSR sponsor receives each month. Estimates use 2.1 kg per rehomed item.</p>
  <div class="two"><div><b style="font-size:30px">${(tot.r*2.1).toFixed(0)} kg</b><br><span class="mute">kept out of the incinerator</span></div><div><b style="font-size:30px">${L.filter(x=>x.access.filter(Boolean).length>=4).length} of ${L.length}</b><br><span class="mute">homes with 4+ safe access points</span></div></div>
  <button class="ghost" style="margin-top:14px" data-a="copyrep">Copy report text</button></section></div>
- <section class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>${esc(h.name)}</h2><p class="mute" style="margin:4px 0 0">${h.age} · ${esc(h.area)} · ${h.id} · next visit ${esc(h.next)}</p></div>${h.live?'<span class="pill" style="align-self:start">Live from the resident app</span>':''}</div>
+ <section class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>${esc(h.name)}</h2><p class="mute" style="margin:4px 0 0">${h.age} · ${esc(h.area)} · ${h.id} · next visit ${esc(h.next)}</p></div>${h.live?'<span class="pill" style="align-self:start">Live from the Decide tab</span>':''}</div>
  <div class="steps">${STAGES.map((s,i)=>`<span class="${i<=h.stage?'on':''}">${s}</span>`).join('')}</div>
  ${h.flag?`<p class="note flag" style="margin-top:14px">${esc(h.flag)}</p>`:''}
  <h3>Rooms (clutter rating, 1 clear to 9 blocked)</h3>${plan({pct:h.live?h.pct:null,cir:h.cir})}
@@ -457,45 +547,24 @@ function rConsole(){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL)||L[0];
  <h3>Mood check-ins, last 14 days</h3><div class="moodbars">${h.moods.map(v=>`<i class="${v===0?'none':v<=2?'low':''}" style="height:${v?v/5*100:4}%" title="${v?T.en.moods[v-1]:'No check-in'}"></i>`).join('')}</div><p class="mute" style="font-size:13.5px;margin:6px 0 0">Coral marks an upset or worried day. Grey: no check-in.</p>
  <h3>Decisions so far</h3><div class="seg">${decs.map(([d,n])=>`<i style="width:${n/dsum*100}%;background:${DEC[d]}"></i>`).join('')}</div><div class="legend">${decs.map(([d,n])=>`<span style="--c:${DEC[d]}">${DECN[d]} ${n}</span>`).join('')}</div>
  <h3>Visit notes</h3><textarea id="notes" placeholder="Private to the care team">${esc(NOTES[h.id]||'')}</textarea>
- <p class="consent" style="margin-top:16px"><b>What ${esc(h.name)} shares with you:</b> decisions, mood check-ins and path progress. <b>Never shared:</b> photos of the home or items. Every sale is approved by the resident first.</p></section></div>`}
+ <p class="consent" style="margin-top:16px"><b>What ${esc(h.name)} shares with you:</b> decisions, mood check-ins and path progress. <b>Never shared:</b> photos of the home or items. Every sale and collection is approved by the resident first.</p></section></div>`}
 
-/* thrift shop */
-const SHOP=[
- {id:1,name:'Enamel teapot, 1970s',price:18,cat:'Kitchen',art:'teapot',cond:'Good, small chip on the lid',ch:'Carousell',story:'Made Sunday tea for one family for forty years.'},
- {id:2,name:'Rattan armchair',price:45,cat:'Furniture',art:'chair',cond:'Very good, re-woven arm',ch:'ReHome',story:'From a flat in the east that is making room for a walking frame.'},
- {id:3,name:'Table fan, 3-speed',price:22,cat:'Electronics',art:'fan',cond:'Tested and working',ch:'Shopee',story:'Safety-checked by our electrician partner before listing.'},
- {id:4,name:'Transistor radio',price:35,cat:'Vintage',art:'radio',cond:'Works, crackles on AM',ch:'Carousell',story:'Still finds the old Rediffusion-era stations, nearly.'},
- {id:5,name:'Blue-and-white vase',price:28,cat:'Décor',art:'vase',cond:'Excellent',ch:'Carousell',story:'Bought in Chinatown in 1988 for a brand-new flat.'},
- {id:6,name:'Leather handbag',price:30,cat:'Bags',art:'bag',cond:'Good, worn handles',ch:'Shopee',story:'Cleaned and conditioned by volunteers.'},
- {id:7,name:'Carbon-steel wok',price:15,cat:'Kitchen',art:'wok',cond:'Re-seasoned',ch:'ReHome',story:'Seasoned by decades of cooking. Only gets better.'},
- {id:8,name:'Wall clock',price:20,cat:'Vintage',art:'clock',cond:'New battery fitted',ch:'Carousell',story:'Kept time in a living room in the north-east.'},
- {id:9,name:'Folding umbrella',price:6,cat:'Bags',art:'umbrella',cond:'Good',ch:'Shopee',story:'Barely used. Ready for the next monsoon.'},
- {id:10,name:'Picture books, set of 6',price:8,cat:'Books',art:'books',cond:'Good, names inside covers',ch:'ReHome',story:'Read to three grandchildren.'}];
-let SCAT='All',OPEN=null;
-function rShop(){const cats=['All',...new Set(SHOP.map(s=>s.cat))],L=SHOP.filter(s=>SCAT==='All'||s.cat===SCAT);
- $("#vShop").innerHTML=`<div class="band shophero"><div class="wrap"><div><span class="pill" style="background:var(--card)">ReHome Thrift · sample listings</span><h1 style="margin:14px 0">Pre-loved household goods, checked and cleaned</h1><p style="font-size:17px;max-width:46ch;color:var(--ink)">Every item comes from a home that is making space with a caseworker's support. <b>70% of each sale goes back to the person who owned it.</b> We list on Carousell and Shopee under one shop name, so no seller's address or identity is ever shown.</p></div>
- <div class="shelf">${['teapot','radio','vase','clock','chair','bag'].map(k=>`<div>${art(k)}</div>`).join('')}</div></div></div>
- <div class="band"><div class="wrap"><div class="chips scroll" style="flex-wrap:nowrap">${cats.map(c=>`<button class="chip${SCAT===c?' on':''}" style="flex:none" data-a="scat:${c}">${c}</button>`).join('')}</div>
- <div class="grid">${L.map(s=>`<button class="prod" data-a="open:${s.id}"><div class="pic">${art(s.art)}</div><div class="bd"><h3>${s.name}</h3><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="price">S$${s.price}</span><span class="ch">${s.ch}</span></div><small class="mute">${s.cond}</small></div></button>`).join('')}</div></div></div>
- <div class="band" style="background:var(--soft)"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,40px);max-width:26ch">Moving or downsizing? We sort, list and collect for you</h2><p style="max-width:62ch">Paid clearances for any household fund free support for residents who hoard. Prices below are placeholders for the pitch.</p>
- <div class="pk"><div><span class="lbl">One room</span><b>S$180</b><span>Sorting, collection, listing of resellable items, responsible disposal of the rest.</span></div><div><span class="lbl">Whole flat</span><b>S$480</b><span>Two-person team, one day, resale proceeds shared 70/30.</span></div><div><span class="lbl">Downsizing or estate</span><b>From S$900</b><span>For families clearing a parent's home, with a memory book of photos.</span></div></div>
- <form id="clearform" class="panel" style="max-width:620px;display:grid;gap:10px"><b>Ask for a quote</b><input type="text" required placeholder="Your name" aria-label="Your name"><input type="tel" placeholder="Phone" aria-label="Phone"><input type="text" placeholder="Area, e.g. Bishan" aria-label="Area"><button class="primary" type="submit">Request a quote</button></form></div></div>`;
- if(OPEN){const s=SHOP.find(x=>x.id===OPEN);$('#layer').innerHTML=`<div class="drawer" data-a="close"><div data-stop="1" role="dialog" aria-label="${s.name}"><button class="back" data-a="close">× Close</button><div class="hero-item" style="aspect-ratio:1">${art(s.art)}</div><h2 style="font-size:30px">${s.name}</h2><p class="price" style="margin:8px 0">S$${s.price}</p><p><b>Condition:</b> ${s.cond}<br><b>Category:</b> ${s.cat}</p><p class="note">${s.story}</p><p class="mute" style="font-size:14px">S$${(s.price*.7).toFixed(2)} goes to the previous owner. S$${(s.price*.3).toFixed(2)} covers collection, cleaning and listing.</p><a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${s.ch==='Shopee'?'https://shopee.sg':'https://www.carousell.sg'}">${s.ch==='ReHome'?'Reserve for pick-up':'Buy on '+s.ch}</a></div></div>`}}
-
-/* how it works */
-function rHow(){$("#vHow").innerHTML=`<div class="band how"><div class="wrap"><span class="pill">The pitch in one page</span><h1 style="margin-top:14px">Helping people who hoard make space one item at a time, with their caseworker beside them</h1>
- <p style="font-size:18px;max-width:64ch">ReHome is a tool for social service agencies. Caseworkers use it to set small goals and follow progress; residents use it between visits to make their own decisions; usable belongings are resold or donated so nothing feels wasted.</p>
+/* PITCH */
+function rPitch(){$('#vPitch').innerHTML=`<div class="band how"><div class="wrap"><span class="pill">The pitch in one page</span><h1 style="margin-top:14px">Helping people who hoard let go at their own pace, and making sure what they let go of is wanted</h1>
+ <p style="font-size:18px;max-width:64ch">ReHome is a tool for social service agencies and the residents they support. It rests on three pillars.</p>
  <div class="facts"><div><b>627</b>severe hoarding cases monitored in Singapore, Jan 2025</div><div><b>450</b>active cases with community groups, Mar 2026, up from 253 in 2021</div><div><b>3–6 yrs</b>of steady support some cases need before real improvement</div></div><p class="mute" style="font-size:14px;margin-top:-10px">Figures from CNA reporting collected in our research doc.</p>
- <div class="pillars"><div><span class="pill">Empower</span><h3>Gradual decisions</h3><ul><li>Photo recognition names the item</li><li>Three gentle questions, never "do you really need this?"</li><li>Four tags, including Decide later</li><li>Goals start with walkways and doors</li></ul></div>
- <div><span class="pill">ReHome</span><h3>A second life</h3><ul><li>Resale on Carousell and Shopee under one shop name</li><li>Donation and proper recycling routes</li><li>Contactless, assisted or drop-off collection</li><li>A private Memories page for what was passed on</li></ul></div>
- <div><span class="pill">Support</span><h3>Stopping the relapse</h3><ul><li>Caseworker console with room ratings and safe-access checks</li><li>Daily mood check-ins flag hard days</li><li>Re-accumulation alerts after the clean-up</li><li>Impact reports for funders</li></ul></div></div></div></div>
+ <div class="pillars">
+ <div class="pcard"><span class="pill" style="align-self:start">Decide</span><h3>AI sorting assistant</h3><p class="mute" style="margin:0">AI-assisted, emotionally sensitive sorting.</p><ul><li>Photograph an individual item</li><li>AI identifies and categorises it</li><li>Gentle questions about usage and sentimental value</li><li>The resident chooses: Keep, Rehome or Decide later</li></ul><a href="#decide">See Decide →</a></div>
+ <div class="pcard"><span class="pill" style="align-self:start">Rehome</span><h3>Smart matching</h3><p class="mute" style="margin:0">Match possessions to new recipients.</p><ul><li>Match items with charities and organisations that accept them</li><li>Suitable items resold through Carousell and Shopee</li><li>Broken items go to repair cafés or proper recycling</li><li>Usable possessions find a second home</li></ul><a href="#rehome">See Rehome →</a></div>
+ <div class="pcard"><span class="pill" style="align-self:start">Coordinate</span><h3>Comfortable collection</h3><p class="mute" style="margin:0">Help organisations manage collections and support.</p><ul><li>Schedule collection appointments</li><li>Contactless, assisted or drop-off</li><li>Collection updates and confirmation</li><li>Protects residents' privacy and dignity</li><li>Caseworkers follow progress and step in early</li></ul><a href="#coordinate">See Coordinate →</a></div></div>
+ <div class="also"><div><b>Memory capsule</b><br>A private page of photos and stories for things passed on, so letting go doesn't mean forgetting.</div><div><b>AI translation</b><br>English, 中文, Melayu and தமிழ், with bigger text and read-aloud for older residents.</div></div></div></div>
  <div class="band tealband"><div class="wrap"><h2>Who pays</h2><p style="max-width:62ch">B2B first, so the people we help are never the ones funding it. All prices are hypothetical and need validating with agencies.</p>
  <table class="stack" style="margin-top:16px"><thead><tr><th>Customer</th><th>Pays for</th><th>Model</th></tr></thead><tbody>
- <tr><td><b>Social service agencies</b></td><td>Console, case tools, coordinated collection</td><td>Subscription per team, e.g. S$1,500 a month</td></tr>
+ <tr><td><b>Social service agencies</b></td><td>Coordinate console, case tools, collection runs</td><td>Subscription per team, e.g. S$1,500 a month</td></tr>
  <tr><td><b>CSR sponsors</b></td><td>Sponsored households with an impact report</td><td>Per household sponsored</td></tr>
- <tr><td><b>Households moving or downsizing</b></td><td>Paid clearances</td><td>Service fee, cross-subsidises residents</td></tr>
- <tr><td><b>Thrift shoppers</b></td><td>Checked, cleaned second-hand goods</td><td>30% commission, 70% to the owner</td></tr></tbody></table>
- <h2 style="margin-top:36px">Safeguards</h2><ul style="max-width:70ch;font-size:17px"><li>Photos never become public listings; the shop shows our own pictures.</li><li>We only take what someone already owns, and never measure progress in dollars, so selling can't become a reason to collect more.</li><li>Residents approve every sale and every collection; collectors only take what is tagged.</li><li>Nothing waits in the corridor: collections have a set window for fire safety.</li><li>ReHome supports caseworkers and counsellors; it does not replace them.</li></ul>
+ <tr><td><b>Thrift shoppers</b></td><td>Checked, cleaned second-hand goods</td><td>30% commission, 70% to the owner</td></tr>
+ <tr><td><b>Households moving or downsizing</b></td><td>Paid sorting and collection</td><td>Service fee that subsidises residents</td></tr></tbody></table>
+ <h2 style="margin-top:36px">Safeguards</h2><ul style="max-width:70ch;font-size:17px"><li>Photos never become public listings; the shop shows our own pictures.</li><li>We only take what someone already owns, and never measure progress in dollars, so selling can't become a reason to collect more.</li><li>Residents approve every match, sale and collection; collectors only take what is tagged.</li><li>Nothing waits in the corridor: collections have a set window for fire safety.</li><li>ReHome supports caseworkers and counsellors; it does not replace them.</li></ul>
  <div class="sdg"><span>SDG 3 Good health</span><span>SDG 10 Reduced inequalities</span><span>SDG 11 Sustainable cities</span><span>SDG 12 Responsible consumption</span></div></div></div>`}
 
 /* events */
@@ -507,35 +576,38 @@ const ACT={
  sample:k=>{F.cur={name:SAMPLES[k][0],cat:SAMPLES[k][1],art:k,guesses:[]};F.ans={};F.revisit=null;F.screen='found';rApp()},
  alt:i=>{const g=F.cur.guesses[+i];F.cur.guesses.splice(+i,1);F.cur.guesses.unshift(g);F.cur.name=g.name;F.cur.cat=g.cat;F.cur.sure=g.p;rApp()},
  ans:v=>{const [q,a]=v.split(':').map(Number);F.ans[q]=a;F.screen=q<3?'q'+(q+1):'decide';rApp()},
- dec:d=>{if(!F.cur)return;if(!F.cur.name)F.cur.name='Something to look at later';if(d==='rehome'){F.screen='route';rApp()}else if(d==='keep'&&F.ans[3]===1){F.cur.route=null;F.cur.decisionPending='keep';F.screen='memory';rApp()}else commit(d)},
- route:r=>{F.cur.route=r;F.cur.decisionPending='rehome';F.screen='memory';rApp()},
+ dec:d=>{if(!F.cur)return;if(!F.cur.name)F.cur.name='Something to look at later';F.cur.works=F.ans[2];F.cur.match=null;
+  if(d==='rehome'){F.screen='match';rApp()}else if(d==='keep'&&F.ans[3]===1){F.cur.decisionPending='keep';F.screen='memory';rApp()}else commit(d)},
+ match:id=>{F.cur.match=id;F.cur.decisionPending='rehome';F.screen='memory';rApp()},
  savemem:()=>{const m=$('#memtext').value.trim();if(m)F.cur.memory=m;commit(F.cur.decisionPending||'rehome')},
  revisit:id=>{const i=S.items.find(x=>x.id===+id);F.cur={...i,guesses:[]};F.revisit=i.id;F.ans={};F.screen='q1';rApp()},
  method:m=>{F.method=m;rApp()},date:n=>{F.date=+n;rApp()},slot:s=>{F.slot=s;rApp()},
  confirm:()=>{if(!F.sel.length)return toast('Choose at least one item');if(!F.date)return toast('Choose a day');const id=S.colls.length+1;S.colls.push({id,method:F.method,date:dayStr(addDays(F.date)),slot:F.slot,items:F.sel.slice(),stage:0});S.items.forEach(i=>{if(F.sel.includes(i.id))i.status='collecting'});F.sel=null;save();F.screen='track';rApp();toast('Collection booked')},
- adv:id=>{const c=S.colls.find(x=>x.id===+id);c.stage++;if(c.stage>=3)S.items.forEach(i=>{if(c.items.includes(i.id))i.status=c.stage>=4?'sold':'collected'});save();rApp()},
+ adv:id=>{const c=S.colls.find(x=>x.id===+id);c.stage=Math.min(4,c.stage+1);if(c.stage>=3)S.items.forEach(i=>{if(c.items.includes(i.id))i.status=c.stage>=4?'delivered':'collected'});save();rApp()},
+ cadv:ref=>{if(ref[0]==='t')ACT.adv(ref.slice(1));else{const c=OCOLL[+ref.slice(1)];c.stage=Math.min(4,c.stage+1);if(!c.who&&c.method!=='dropoff')c.who='Ahmad R.'}rCoord()},
+ assign:ref=>{if(ref[0]==='t'){const c=S.colls.find(x=>x.id===+ref.slice(1));c.stage=Math.max(1,c.stage);save()}else{const c=OCOLL[+ref.slice(1)];c.who='Mei L.';c.stage=Math.max(1,c.stage)}rCoord();toast('Collector assigned')},
  speak:()=>{try{const u=new SpeechSynthesisUtterance($('#qtext').textContent+'. '+[...document.querySelectorAll('.opt')].map(b=>b.textContent).join('. '));u.lang=VOICE[S.lang];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Read aloud is not available here')}},
  reset:()=>{S=seed();save();Object.assign(F,{screen:'home',cur:null,ans:{},sel:null});rApp();toast('Demo reset')},
- hh:id=>{SEL=id;rConsole()},
+ hh:id=>{SEL=id;rCoord()},
  copyrep:()=>{const L=[tanHH(),...HH],r=L.reduce((a,x)=>a+x.rehomed,0);const txt=`ReHome monthly impact (sample)\nHouseholds supported: ${L.length}\nItems decided by residents: ${L.reduce((a,x)=>a+x.decided,0)}\nItems rehomed: ${r} (~${(r*2.1).toFixed(0)} kg diverted)\nPaid to residents: S$${L.reduce((a,x)=>a+x.earn,0)}`;navigator.clipboard.writeText(txt).then(()=>toast('Report copied'),()=>toast('Copy was blocked here'))},
- scat:c=>{SCAT=c;rShop()},
- open:id=>{OPEN=+id;rShop()},
+ scat:c=>{SCAT=c;rRehome()},
+ open:id=>{OPEN=+id;rRehome()},
  close:()=>{OPEN=null;$('#layer').innerHTML=''}
 };
-document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-a="close"]')&&!e.target.closest('[data-stop] [data-a]'))return;const b=e.target.closest('[data-a]');if(!b)return;if(b.tagName==='A')return;const s=b.dataset.a,i=s.indexOf(':');const a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);if(ACT[a]){e.preventDefault();ACT[a](v,b)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-stop] [data-a]'))return;const b=e.target.closest('[data-a]');if(!b)return;const s=b.dataset.a,i=s.indexOf(':');const a=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);if(ACT[a]){e.preventDefault();ACT[a](v,b)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&OPEN)ACT.close();if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click()});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.id==='photo'&&el.files&&el.files[0])handlePhoto(el.files[0]);
  if(el.id==='lang'){S.lang=el.value;save();rApp()}
  if(el.dataset.sel){const id=+el.dataset.sel;F.sel=el.checked?[...F.sel,id]:F.sel.filter(x=>x!==id)}
- if(el.dataset.acc){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL);h.access[+el.dataset.acc]=el.checked;if(h.live)save();rConsole()}});
+ if(el.dataset.acc){const L=[tanHH(),...HH],h=L.find(x=>x.id===SEL);h.access[+el.dataset.acc]=el.checked;if(h.live)save();rCoord()}});
 document.addEventListener('input',e=>{if(e.target.id==='notes')NOTES[SEL]=e.target.value});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='nameform'){const v=$('#nm').value.trim();if(v){F.cur.name=v;F.cur.cat=catOf(v);F.cur.sure=null;F.screen='q1';rApp()}}
- if(f.id==='goalform'){const v=$('#goalin').value.trim();if(!v)return;if(SEL==='H-0142'){S.goal=v;save()}else HH.find(x=>x.id===SEL).goal=v;rConsole();toast('Goal set')}
- if(f.id==='clearform'){f.reset();toast('Saved for the demo. Nothing was sent.')}});
-const VIEWS={app:rApp,console:rConsole,shop:rShop,how:rHow};
-function route(){const v=(location.hash||'#app').slice(1),k=VIEWS[v]?v:'app';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==k);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));if(k!=='shop'){OPEN=null;$('#layer').innerHTML=''}VIEWS[k]();window.scrollTo(0,0)}
+ if(f.id==='goalform'){const v=$('#goalin').value.trim();if(!v)return;if(SEL==='H-0142'){S.goal=v;save()}else HH.find(x=>x.id===SEL).goal=v;rCoord();toast('Goal set')}});
+const VIEWS={decide:rApp,rehome:rRehome,coordinate:rCoord,pitch:rPitch};
+const ALIAS={app:'decide',console:'coordinate',shop:'rehome',how:'pitch'};
+function route(){let v=(location.hash||'#decide').slice(1);v=ALIAS[v]||v;const k=VIEWS[v]?v:'decide';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==k);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));OPEN=null;$('#layer').innerHTML='';VIEWS[k]();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 route();
 }
