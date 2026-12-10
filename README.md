@@ -6,6 +6,11 @@ ReHome helps residents let go of belongings at their own pace, matches everythin
 
 **Open the app:** https://izcsy.github.io/rehome/
 
+## For residents · guided walkthrough
+
+- The resident's view, step by step, inside a phone: snap a photo, ReHome AI identifies it, three gentle questions, an AI suggestion, smart matching and collection booking
+- Real item photos (radio, fan, teapot, vase, clock), with auto-play for presenting
+
 ## Decide · AI sorting assistant
 
 - **ReHome AI Vision** identifies any item from a photo, on the device, with category, material, condition and estimated value
@@ -33,6 +38,8 @@ ReHome helps residents let go of belongings at their own pace, matches everythin
 - Single-page web app: plain HTML, CSS and JavaScript, no build step
 - On-device image recognition with [MobileNet](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet) and TensorFlow.js; photos never leave the phone
 - Runs entirely in the browser; data is stored locally on the device
+
+Item photos from [Unsplash](https://unsplash.com) under the Unsplash License.
 
 ## Run locally
 

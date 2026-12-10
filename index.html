@@ -232,13 +232,71 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer butt
 @media(max-width:900px){.astats,.aistrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.user span{display:none}.user{order:1}nav{order:2}}
 @media(prefers-reduced-motion:reduce){.scan .beam,.live-dot,.typing::after{animation:none}}
+.whero{background:var(--teal);color:#fff;padding:clamp(36px,5vw,76px) max(5vw,16px) clamp(44px,5vw,84px);overflow:hidden}
+.whero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.whero h1{font-size:clamp(34px,4.4vw,60px);margin:16px 0 18px}
+.whero p{color:#cfe3df;font-size:19px;max-width:52ch;margin:0 0 26px}
+.whero .pill{background:#EAD8B5;color:#0F3D3E}
+.wcta{display:flex;gap:12px;flex-wrap:wrap}.wcta .primary{background:#D9502C}.wcta .ghost{border-color:#cfe3df;color:#fff}
+.collage{position:relative;height:360px}
+.collage img{position:absolute;width:44%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);border:5px solid #fff}
+.collage img:nth-child(1){left:0;top:34px;transform:rotate(-6deg)}.collage img:nth-child(2){left:28%;top:0;z-index:2;transform:rotate(2deg)}.collage img:nth-child(3){right:0;top:50px;transform:rotate(7deg)}
+.collage .tagai{position:absolute;z-index:3;left:31%;bottom:4px;background:#2BB59A;color:#062320;font-weight:700;border-radius:10px;padding:7px 13px;font-size:15px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.wpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 28px}
+.wpick button{display:flex;align-items:center;gap:9px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 16px 4px 4px;font-weight:700;min-height:50px;color:var(--ink)}
+.wpick button img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.wpick button.on{border-color:var(--teal2);background:var(--soft)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:start}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wsteps button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;color:var(--ink);opacity:.7;transition:opacity .2s,border-color .2s,box-shadow .2s}
+.wsteps .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--teal2);font-size:18px}
+.wsteps b{display:block;font-size:19px;margin:2px 0 4px}.wsteps span{color:var(--mute);font-size:15.5px}
+.wsteps button.on{opacity:1;border:2px solid var(--teal2);box-shadow:0 14px 30px -20px rgba(15,61,62,.6)}
+.wsteps button.on .n{background:var(--teal);color:#fff}.wsteps button.done{opacity:1}.wsteps button.done .n{background:#2BB59A;color:#062320}
+.wphone{width:370px;height:clamp(620px,calc(100vh - 96px),760px);border:12px solid #0A1D1E;border-radius:48px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 70px -30px rgba(15,61,62,.55)}
+.wside{position:sticky;top:16px}
+.wsb{display:flex;justify-content:space-between;padding:10px 24px 6px;font-size:13px;font-weight:700}
+.wscr{flex:1;overflow-y:auto;padding:4px 18px 22px;font-size:16px;position:relative}
+.wscr.cam{padding:0;background:#000;color:#fff;overflow:hidden}
+.cam>img{width:100%;height:100%;object-fit:cover}
+.cam .corners i{border-color:#fff}
+.cam .hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:7px 15px;border-radius:999px;font-size:14px;white-space:nowrap;font-weight:700}
+.shutter{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:transparent;padding:0}
+.shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff;transition:transform .15s}.shutter:active::after{transform:scale(.88)}
+.wapp{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-size:14px}.wapp b{color:var(--teal2);font-size:16px}
+.wphoto{border-radius:18px;overflow:hidden;aspect-ratio:4/3.3;margin-bottom:12px;position:relative}
+.wphoto>img{width:100%;height:100%;object-fit:cover;display:block}
+.wthumb{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-weight:700}.wthumb img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.wopt{display:grid;gap:8px;margin-top:12px}
+.wopt button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;min-height:52px;color:var(--ink);font-size:16px}
+.wopt button:hover{border-color:var(--teal2)}.wopt button.on{border-color:var(--teal2);background:var(--soft)}
+.wopt button small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.wopt .sug{float:right;font-size:12px;background:#2BB59A;color:#062320;border-radius:6px;padding:2px 7px}
+.flash{position:absolute;inset:0;background:#fff;animation:flash .4s ease-out forwards;pointer-events:none;z-index:5}@keyframes flash{to{opacity:0}}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.wnav .primary{min-height:48px;padding:10px 22px}.wnav .ghost{min-height:48px;padding:8px 18px}
+.wdone{text-align:center;padding-top:12px}
+.wdone .ok{width:70px;height:70px;border-radius:50%;background:#2BB59A;display:grid;place-items:center;margin:0 auto 12px;color:#062320;animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1)}}
+.wtl{list-style:none;padding:0;margin:14px 0;text-align:left}
+.wtl li{padding:7px 0 7px 28px;position:relative;color:var(--mute)}
+.wtl li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.wtl li::after{content:"";position:absolute;left:10px;top:27px;bottom:-11px;width:2px;background:var(--line)}.wtl li:last-child::after{display:none}
+.wtl li.on{color:var(--ink);font-weight:700}.wtl li.on::before{background:#2BB59A;border-color:#2BB59A}
+.wtrust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.wtrust div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.wtrust b{display:block;font-size:19px;margin-bottom:6px}.wtrust p{margin:0;color:var(--mute);font-size:15.5px}
+.wtrust svg{color:var(--teal2);margin-bottom:10px}
+@media(max-width:960px){.whero .wrap,.wgrid{grid-template-columns:1fr}.wside{position:static;margin:0 auto}.collage{height:290px;max-width:460px}.wtrust{grid-template-columns:1fr}
+.wsteps{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}.wsteps li{flex:none}.wsteps button{grid-template-columns:32px auto;gap:8px;padding:8px 14px 8px 8px;align-items:center}.wsteps .n{width:32px;height:32px;font-size:15px}.wsteps b{font-size:15px;margin:0}.wsteps span{display:none}}
+@media(max-width:600px){.wphone{width:min(100%,350px);height:700px;border-width:10px}.wside{width:min(100%,350px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="hd">
   <a class="logo" href="#decide"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 13 15 3l12 10v14H3z" fill="#EAD8B5"/><circle cx="15" cy="13" r="2.6" fill="#0F3D3E"/><path d="M15 15.6V22" stroke="#D9502C" stroke-width="2.6" stroke-linecap="round"/></svg>ReHome</a>
-  <nav aria-label="Pillars"><a href="#decide">Decide</a><a href="#rehome">Rehome</a><a href="#coordinate">Coordinate</a></nav>
+  <nav aria-label="Pillars"><a href="#residents">For residents</a><a href="#decide">Decide</a><a href="#rehome">Rehome</a><a href="#coordinate">Coordinate</a></nav>
   <div class="user"><span>Priya Raman · Family Service Centre</span><i>PR</i></div>
 </div></header>
 
@@ -249,6 +307,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer butt
     <div class="notes" id="aiPanel"></div>
   </div>
 </section>
+<section data-view="residents" hidden id="vWalk"></section>
 <section data-view="rehome" hidden id="vRehome"></section>
 <section data-view="coordinate" class="band" hidden><div class="wrap" id="vCoord"></div></section>
 </main>
@@ -640,8 +699,113 @@ document.addEventListener('input',e=>{if(e.target.id==='notes')NOTES[SEL]=e.targ
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='nameform'){const v=$('#nm').value.trim();if(v){F.cur.name=v;F.cur.cat=catOf(v);F.cur.sure=null;F.screen='q1';rApp()}}
  if(f.id==='goalform'){const v=$('#goalin').value.trim();if(!v)return;if(SEL==='H-0142'){S.goal=v;save()}else HH.find(x=>x.id===SEL).goal=v;rCoord();toast('Goal set')}});
-const VIEWS={decide:rApp,rehome:rRehome,coordinate:rCoord};
-const ALIAS={app:'decide',console:'coordinate',shop:'rehome',how:'decide',pitch:'decide'};
+/* RESIDENT WALKTHROUGH */
+const WI={
+ radio:{img:'img/radio.jpg',short:'Radio',name:'Vintage valve radio',cat:'Electronics',mat:'Wood and Bakelite',val:'S$40–120',cond:'Light wear',conf:[['Valve radio',.96],['Cassette player',.02],['Speaker',.01]],q1:'When did you last switch it on?',m:[['ReHome Thrift · collectors on Carousell',93,['3 collectors searching','Est. S$40–120','70% to you']],['Silver Threads Senior Centre',86,['Music corner for seniors','2.1 km away']],['Fix-It Sunday repair café',74,['Valve radio repairs','This Sunday']]]},
+ fan:{img:'img/fan.jpg',short:'Fan',name:'Desk fan',cat:'Electronics',mat:'Metal and brass',val:'S$15–40',cond:'Good',conf:[['Electric fan',.99],['Lampshade',.01],['Coil',.003]],q1:'When did you last switch it on?',m:[['Silver Threads Senior Centre',94,['Asked 2 days ago','1.2 km away','Needs 3 fans']],['Fresh Start Homes',88,['Furnishing 4 flats','3.4 km away']],['ReHome Thrift · Carousell',71,['Est. S$15–40','70% to you']]]},
+ teapot:{img:'img/teapot.jpg',short:'Teapot',name:'Clay teapot',cat:'Kitchen',mat:'Yixing clay',val:'S$20–60',cond:'Looks good',conf:[['Teapot',.95],['Water jug',.03],['Coffeepot',.01]],q1:'When did you last make tea with it?',m:[['Silver Threads Senior Centre',91,['Weekly tea sessions','1.2 km away']],['ReHome Thrift · Shopee',85,['Est. S$20–60','70% to you']],['Kampong Care Pantry',72,['Kitchen starter kits','0.8 km away']]]},
+ vase:{img:'img/vase.jpg',short:'Vase',name:'Blue-and-white vase',cat:'Décor & vintage',mat:'Porcelain',val:'S$60–180',cond:'No chips seen',conf:[['Vase',.95],['Pitcher',.02],['Whiskey jug',.01]],q1:'When did you last put it on display?',m:[['ReHome Thrift · collectors on Carousell',93,['5 collectors searching','Est. S$60–180','70% to you']],['Fresh Start Homes',81,['Decor for new homes','3.4 km away']],['Silver Threads Senior Centre',70,['Lobby display']]]},
+ clock:{img:'img/clock.jpg',short:'Clock',name:'Wall clock',cat:'Décor & vintage',mat:'Wood and glass',val:'S$20–50',cond:'Face cracked',conf:[['Wall clock',.94],['Sundial',.03],['Barometer',.01]],q1:'When did it last keep time?',m:[['Fresh Start Homes',92,['Furnishing 4 flats','3.4 km away']],['Fix-It Sunday repair café',84,['Clock repairs','This Sunday']],['ReHome Thrift · Carousell',68,['Est. S$20–50','70% to you']]]}
+};
+const WS=[['Snap a photo','Point the phone at one item. Nothing to type, nothing to fill in.'],['ReHome AI identifies it','The item, its material, condition and value in about two seconds, right on the phone.'],['Answer three gentle questions','Tailored to the item and asked in your own language. Tap an answer or have it read aloud.'],['Get a suggestion, then you choose','The AI explains its reasoning. Keep, rehome or decide later: it is always your call.'],['Matched to someone who needs it','Charities, neighbours and collectors who asked for exactly this kind of item.'],['Book a comfortable collection','Contactless pickup, a familiar volunteer or drop-off. Follow it all the way to its new home.']];
+const WSTAGE=['Booked','Volunteer assigned: Ahmad R.','On the way','Collected from your door','Delivered to its new home'];
+const WQ=it=>[[it.q1,['This week','Sometime this year','Years ago',"I can't remember"]],['Does it still work?',['Works well','Needs a small fix','Broken']],['How do you feel about it?',['I still use it','It holds memories','I might need it one day','Ready to let go']]];
+const WDEF=[2,0,3];
+let W={item:'radio',step:0,max:0,scan:false,flash:false,q:0,ans:[],choice:null,match:null,method:0,date:1,booked:false,stage:0};
+let wTimer,wStageT,wPlayT;
+function wReset(item){clearTimeout(wTimer);clearInterval(wStageT);W={item:item||W.item,step:0,max:0,scan:false,flash:false,q:0,ans:[],choice:null,match:null,method:0,date:1,booked:false,stage:0}}
+function wSug(){const a=W.ans;if(a[2]===0||a[0]===0)return['keep',88,"You still use it, so it's earning its place. Let's give it one spot to live."];if(a[2]===1)return['later',79,'It holds memories. Save its story in your memory capsule, then decide in your own time.'];return['rehome',a[0]>=2?93:86,a[0]>=2?"You haven't used it in years, and someone nearby has asked for one.":"You feel ready, and it would be useful to someone else."]}
+function wMatches(){const it=WI[W.item];let m=it.m.slice();if(W.ans[1]===2||W.ans[1]===1){const r=m.find(x=>/Fix-It/.test(x[0]))||['Fix-It Sunday repair café',0,['Free repair','This Sunday']];m=[[r[0],W.ans[1]===2?95:90,['Free repair','Volunteer fixers','This Sunday']],...m.filter(x=>x!==r)]}return m.slice(0,3)}
+function wSet(step){W.step=step;W.max=Math.max(W.max,step);if(step===1&&!W.scan&&W.scanDone!==W.item){W.scan=true;clearTimeout(wTimer);wTimer=setTimeout(()=>{W.scan=false;W.scanDone=W.item;wDraw()},2100)}wDraw()}
+function wNext(instant){
+ if(W.step===0){W.flash=true;wSet(1);if(instant){clearTimeout(wTimer);W.scan=false;W.scanDone=W.item;wDraw()}return}
+ if(W.step===1){if(W.scan){clearTimeout(wTimer);W.scan=false;W.scanDone=W.item}W.q=0;return wSet(2)}
+ if(W.step===2){if(W.ans[W.q]==null)W.ans[W.q]=WDEF[W.q];if(W.q<2){W.q++;return wDraw()}return wSet(3)}
+ if(W.step===3){if(W.choice!=='rehome')W.choice='rehome';return wSet(4)}
+ if(W.step===4){if(W.match==null)W.match=0;return wSet(5)}
+ if(W.step===5&&!W.booked)return wBook()
+}
+function wBook(){W.booked=true;W.stage=0;clearInterval(wStageT);wStageT=setInterval(()=>{if(W.stage>=WSTAGE.length-1)return clearInterval(wStageT);W.stage++;wDraw()},1100);wDraw()}
+function wPrev(){if(W.step===2&&W.q>0){W.q--;return wDraw()}if(W.step===5&&W.booked){W.booked=false;clearInterval(wStageT);return wDraw()}if(W.step>0){W.step--;if(W.step===2)W.q=2;wDraw()}}
+function wStop(){if(wPlayT){clearInterval(wPlayT);wPlayT=null;wDraw()}}
+function wPlay(){if(wPlayT)return wStop();if(W.booked)wReset();wPlayT=setInterval(()=>{if(!$('#wphone')||(W.booked&&W.stage>=WSTAGE.length-1)){clearInterval(wPlayT);wPlayT=null;wDraw();return}if(W.step===1&&W.scan)return;if(!W.booked)wNext()},2300);wDraw()}
+function wScreen(){const it=WI[W.item],ph=`<img src="${it.img}" alt="${esc(it.name)}">`;
+ const app=`<div class="wapp"><b>ReHome</b><span class="mute">Step ${W.step+1} of 6</span></div>`;
+ if(W.step===0)return{cam:1,h:`${ph}<div class="corners"><i></i><i></i><i></i><i></i></div><span class="hint">Point at one item</span><button class="shutter" data-a="wshot" aria-label="Take the photo"></button>`};
+ if(W.step===1){
+  if(W.scan)return{h:`${app}${W.flash?'<div class="flash"></div>':''}<div class="wphoto scan">${ph}<div class="grid"></div><div class="beam"></div><div class="corners"><i></i><i></i><i></i><i></i></div></div>${aiTag('ReHome AI · Vision')}<p class="q" role="status" style="margin-top:12px;font-size:1.25em">Looking closely…</p><p class="mute" style="margin-top:-6px">Identifying the item, its material, condition and value.</p>`};
+  return{h:`${app}<div class="wphoto">${ph}<div class="box"><b>${esc(it.conf[0][0])} · ${Math.round(it.conf[0][1]*100)}%</b></div></div>${aiTag('Identified by ReHome AI')}<h2 class="q" style="margin:10px 0 0;font-size:1.4em">${esc(it.name)}</h2>
+  <div class="attrs"><div><span>Category</span><b>${esc(it.cat)}</b></div><div><span>Material</span><b>${esc(it.mat)}</b></div><div><span>Condition</span><b>${esc(it.cond)}</b></div><div><span>Est. value</span><b>${esc(it.val)}</b></div></div>
+  <p class="lbl">Top matches</p><div class="conf">${it.conf.map(g=>`<div>${esc(g[0])}<div class="bar"><i style="width:${Math.max(2,Math.round(g[1]*100))}%"></i></div></div><b class="num">${Math.round(g[1]*100)}%</b>`).join('')}</div>
+  <button class="primary wide" data-a="wnext">Yes, that's it</button>`}}
+ if(W.step===2){const Q=WQ(it)[W.q];return{h:`${app}<div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=W.q?'on':''}"></i>`).join('')}</div>
+  <div class="wthumb"><img src="${it.img}" alt="">${esc(it.name)}</div>${aiTag('Tailored by ReHome AI for '+it.cat.toLowerCase())}
+  <h2 class="q" style="margin:14px 0 0;font-size:1.45em">${esc(Q[0])}</h2>
+  <div class="wopt">${Q[1].map((o,i)=>`<button class="${W.ans[W.q]===i?'on':''}" data-a="wans:${i}">${esc(o)}</button>`).join('')}</div>
+  <button class="link" data-a="wsay" style="margin-top:10px">Read this aloud</button>`}}
+ if(W.step===3){const g=wSug(),L={keep:['Keep it','Give it one place to live'],rehome:['Rehome it','Pass it to someone who needs it'],later:['Decide later','Save its story, no rush']};
+  return{h:`${app}<div class="wthumb"><img src="${it.img}" alt="">${esc(it.name)}</div>
+  <div class="aicard">${aiTag('ReHome AI suggests')}<h3 style="margin:8px 0 4px;font-size:1.3em">${L[g[0]][0]}</h3><p style="margin:0;font-size:.95em">${esc(g[2])}</p><div class="conf" style="margin:10px 0 0"><div><div class="bar"><i style="width:${g[1]}%"></i></div></div><b class="num">${g[1]}%</b></div></div>
+  <h2 class="q" style="margin:6px 0 0;font-size:1.25em">What would you like to do?</h2><p class="mute" style="margin:4px 0 0;font-size:.9em">It's always your choice.</p>
+  ${W.choice&&W.choice!=='rehome'?`<div class="note" style="margin-top:12px"><b>${W.choice==='keep'?'Kept.':'Saved for later.'}</b> ${W.choice==='keep'?'We added it to your home list, in the cupboard by the door.':'Its photo and story are in your memory capsule. We will ask again in three weeks.'}</div><button class="primary wide" data-a="wchoose:rehome" style="margin-top:4px">See how rehoming works</button>`:
+  `<div class="wopt">${['keep','rehome','later'].map(k=>`<button class="${W.choice===k?'on':''}" data-a="wchoose:${k}">${k===g[0]?'<span class="sug">Suggested</span>':''}${L[k][0]}<small>${L[k][1]}</small></button>`).join('')}</div>`}`}}
+ if(W.step===4)return{h:`${app}${aiTag('Checked 128 organisations near you')}<h2 class="q" style="margin:12px 0 2px;font-size:1.35em">Who could use your ${esc(it.short.toLowerCase())}</h2><p class="mute" style="margin:0 0 12px;font-size:.9em">Ranked by need, condition and distance.</p>
+  <div class="mth">${wMatches().map((m,i)=>`<button class="${W.match===i?'on':''}" data-a="wmatch:${i}"><span class="fit">${m[1]}% match</span><b>${esc(m[0])}</b><div class="why">${m[2].map(x=>`<i>${esc(x)}</i>`).join('')}</div></button>`).join('')}</div>`};
+ const to=wMatches()[W.match||0][0],ms=[['Contactless pickup','Leave it at your door. We message you when it is collected.'],['Assisted','A familiar volunteer helps you carry it down.'],['Drop-off','Bring it to the community centre, any weekday.']];
+ if(!W.booked)return{h:`${app}<div class="wthumb"><img src="${it.img}" alt="">${esc(it.name)} → ${esc(to.split(' · ')[0])}</div><h2 class="q" style="margin:12px 0 0;font-size:1.35em">How should we collect it?</h2>
+  <div class="wopt">${ms.map((m,i)=>`<button class="${W.method===i?'on':''}" data-a="wmethod:${i}">${m[0]}<small>${m[1]}</small></button>`).join('')}</div>
+  <p class="lbl" style="margin-top:14px">When</p><div class="chips">${[1,2,3].map(d=>`<button class="chip${W.date===d?' on':''}" data-a="wdate:${d}">${esc(dayStr(addDays(d)))}</button>`).join('')}</div>
+  <p class="mute" style="font-size:.85em">Only your block and time window are shared until an hour before pickup.</p>
+  <button class="primary wide" data-a="wbook">Book collection</button>`};
+ return{h:`${app}<div class="wdone"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h2 class="q" style="margin:0;font-size:1.45em">Thank you, Mdm Tan</h2><p style="margin:6px 0 0">Your ${esc(it.short.toLowerCase())} is going to <b>${esc(to.split(' · ')[0])}</b>.</p></div>
+  <ol class="wtl">${WSTAGE.map((x,i)=>`<li class="${i<=W.stage?'on':''}">${esc(x)}${i===0?` · ${esc(dayStr(addDays(W.date)))}, ${['9–11am','2–4pm','any weekday'][W.method]}`:''}</li>`).join('')}</ol>
+  ${W.stage>=WSTAGE.length-1?`<div class="note"><b>+1 item rehomed.</b> Your path to the kitchen is now 62% clear. The photo is saved in your memory capsule.</div>`:''}
+  <button class="ghost wide" data-a="wagain">Scan another item</button>`}}
+function wDraw(){const ph=$('#wphone');if(!ph)return;const sc=wScreen();
+ ph.innerHTML=`<div class="wsb"${sc.cam?' style="background:#000;color:#fff"':''}><span>9:41</span><span>5G ▮▮▮</span></div><div class="wscr${sc.cam?' cam':''}">${sc.h}</div>`;W.flash=false;
+ $('#wsteps').innerHTML=WS.map((x,i)=>`<li><button class="${i===W.step?'on':i<W.step||(i===5&&W.booked)?'done':''}" data-a="wgo:${i}"><span class="n">${i<W.step||(i===5&&W.booked)?'✓':i+1}</span><span><b>${x[0]}</b><span>${x[1]}</span></span></button></li>`).join('');
+ document.querySelectorAll('.wpick button').forEach(b=>b.classList.toggle('on',b.dataset.a==='witem:'+W.item));
+ $('#wprev').disabled=W.step===0;$('#wnextb').textContent=W.booked?'Start again':'Next →';
+ const pl=$('#wplayb');if(pl)pl.textContent=wPlayT?'Pause':'▶ Auto-play';
+ const hp=$('#wheroplay');if(hp)hp.textContent=wPlayT?'Pause walkthrough':'▶ Play the walkthrough'}
+function rWalk(){const it=WI;
+ $('#vWalk').innerHTML=`<div class="whero"><div class="wrap"><div><span class="pill">For residents and families</span><h1>Point your phone at it. ReHome AI helps you decide.</h1>
+ <p>No forms and no pressure. Snap one item, answer three gentle questions, and ReHome finds someone who truly needs it, then arranges a collection that suits you.</p>
+ <div class="wcta"><button class="primary" data-a="wstart">See how it works</button><button class="ghost" id="wheroplay" data-a="wplay">▶ Play the walkthrough</button></div></div>
+ <div class="collage" aria-hidden="true"><img src="img/radio.jpg" alt=""><img src="img/vase.jpg" alt=""><img src="img/fan.jpg" alt=""><span class="tagai">${SPARK} Blue-and-white vase · 95%</span></div></div></div>
+ <div class="band" id="wband"><div class="wrap">
+ <div class="sec"><div><span class="ai">${SPARK} The resident app</span><h2 style="font-size:clamp(28px,3.2vw,42px);margin-top:12px">How it works, step by step</h2><p class="mute" style="max-width:60ch;margin:10px 0 0;font-size:17px">This is exactly what a resident sees. Pick an item, then tap through the phone or use Next.</p></div></div>
+ <p class="lbl" style="margin-top:22px">Pick an item to scan</p>
+ <div class="wpick">${Object.entries(it).map(([k,v])=>`<button data-a="witem:${k}"><img src="${v.img}" alt="">${v.short}</button>`).join('')}</div>
+ <div class="wgrid"><ol class="wsteps" id="wsteps"></ol>
+ <div class="wside"><div class="wphone" id="wphone"></div><div class="wnav"><button class="ghost" id="wprev" data-a="wprev">← Back</button><button class="link" id="wplayb" data-a="wplay">▶ Auto-play</button><button class="primary" id="wnextb" data-a="wnextnav">Next →</button></div></div></div>
+ <div class="wtrust">
+  <div><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Private by design</b><p>Photos are analysed on the phone itself and never uploaded. Addresses stay hidden until an hour before pickup.</p></div>
+  <div><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Your choice, always</b><p>ReHome suggests and explains. Nothing leaves your home without your OK, and "decide later" is always an option.</p></div>
+  <div><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 8M13 21l4-10 4 10M14.5 17.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>In your language</b><p>English, 中文, Melayu and தமிழ், with read-aloud, large text and big buttons built for older eyes and hands.</p></div>
+ </div></div></div>`;
+ wDraw()}
+Object.assign(ACT,{
+ witem:k=>{wStop();wReset(k);wDraw()},
+ wshot:()=>{wStop();wNext()},
+ wnext:()=>{wStop();wNext()},
+ wnextnav:()=>{wStop();if(W.booked){wReset();return wDraw()}wNext()},
+ wprev:()=>{wStop();wPrev()},
+ wgo:v=>{wStop();const n=+v;if(n<=W.max){if(n===2&&W.step!==2)W.q=Math.min(2,W.ans.length);W.step=n;if(n<5)W.booked=false;return wDraw()}let g=0;while(W.step<n&&g++<20)wNext(true);},
+ wans:v=>{wStop();W.ans[W.q]=+v;wDraw();setTimeout(()=>{if(W.step!==2)return;if(W.q<2){W.q++;wDraw()}else wSet(3)},280)},
+ wchoose:k=>{wStop();W.choice=k;if(k==='rehome')return wSet(4);wDraw()},
+ wmatch:v=>{wStop();W.match=+v;wDraw();setTimeout(()=>wSet(5),280)},
+ wmethod:v=>{W.method=+v;wDraw()},
+ wdate:v=>{W.date=+v;wDraw()},
+ wbook:()=>{wStop();wBook()},
+ wagain:()=>{wStop();const k=Object.keys(WI),n=k[(k.indexOf(W.item)+1)%k.length];wReset(n);wDraw()},
+ wsay:()=>{const Q=WQ(WI[W.item])[W.q];if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(Q[0]+' '+Q[1].join('. ')))}},
+ wstart:()=>{$('#wband').scrollIntoView({behavior:'smooth'})},
+ wplay:()=>{wPlay();if(wPlayT)$('#wband').scrollIntoView({behavior:'smooth'})}
+});
+const VIEWS={residents:rWalk,decide:rApp,rehome:rRehome,coordinate:rCoord};
+const ALIAS={resident:'residents',customer:'residents',walkthrough:'residents',app:'decide',console:'coordinate',shop:'rehome',how:'decide',pitch:'decide'};
 function route(){let v=(location.hash||'#decide').slice(1);v=ALIAS[v]||v;const k=VIEWS[v]?v:'decide';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==k);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));OPEN=null;$('#layer').innerHTML='';VIEWS[k]();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 route();
