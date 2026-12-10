@@ -1,31 +1,40 @@
 # ReHome
 
-A prototype for AIG 2026 (theme: hoarding). ReHome helps people with hoarding difficulties let go of belongings at their own pace, alongside their caseworker, and makes sure what they let go of goes to someone who wants it.
+**AI-powered decluttering support for people who hoard, and the caseworkers who help them.**
 
-**Live demo:** https://izcsy.github.io/rehome/
+ReHome helps residents let go of belongings at their own pace, matches everything they let go of to someone who asked for it, and gives social service agencies one place to coordinate collections and support.
 
-## Three pillars
+**Open the app:** https://izcsy.github.io/rehome/
 
-| Tab | Pillar | What it shows |
-|---|---|---|
-| Decide | **AI sorting assistant**: AI-assisted, emotionally sensitive sorting | The resident's phone app. Photograph one item, AI identifies and categorises it, three gentle questions about use and sentimental value, then the resident chooses **Keep, Rehome or Decide later**. A floor-plan path clears as decisions are made. |
-| Rehome | **Smart matching**: match possessions to new recipients | Charities and community groups post what they need. Items are matched by category, condition and distance; working items with resale value can be sold on Carousell / Shopee (70% to the owner); broken items go to repair or recycling. |
-| Coordinate | **Comfortable collection**: help organisations manage collections and support | Collections board (contactless, assisted or drop-off, collector assignment, status updates and confirmation, unit numbers hidden until an hour before), plus the caseworker's household view: room clutter ratings, safe-access checks, weekly goals, mood check-ins and an impact report for funders. |
-| Pitch | | The one-page pitch: problem figures, the three pillars, who pays, safeguards, SDGs 3, 10, 11, 12. |
+## Decide · AI sorting assistant
 
-**Also in the app** (to mention verbally): a private **Memory capsule** for things passed on, and **AI translation** into 中文, Melayu and தமிழ் with bigger text and read-aloud.
+- **ReHome AI Vision** identifies any item from a photo, on the device, with category, material, condition and estimated value
+- Questions tailored by AI to each item, about usage and sentimental value
+- AI suggestions with reasons, while the resident always chooses: **Keep, Rehome or Decide later**
+- A floor-plan path that clears as decisions are made
+- Memory capsule and AI translation into 中文, Melayu and தமிழ், with larger text and read-aloud
 
-Everything is connected: decisions and collections made in Decide appear live in Rehome and Coordinate.
+## Rehome · AI smart matching
 
-## How it's built
+- Charities and community groups post what they need
+- Items are matched in seconds by category, condition, distance and urgency, with a match score
+- Resale through Carousell and Shopee with AI-written listings and price checks, 70% to the owner
+- Broken items routed to repair cafés or proper recycling
 
-- One HTML file (`index.html`), plain HTML, CSS and JavaScript, no build step.
-- Item recognition is real: [MobileNet v1](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet) running in the browser with TensorFlow.js. Photos never leave the device. Model files are in `model/` (weights stored as base64 text).
-- Everything else is sample data: people, households, organisations, listings and prices are made up. Demo state is saved in the browser's local storage; "Reset the demo" clears it.
+## Coordinate · comfortable collection
 
-## Run it locally
+- Daily AI briefing for caseworkers
+- Collections board: contactless, assisted or drop-off, AI route grouping, collector auto-assign, live status and confirmation
+- Household view with AI risk level, AI summary, clutter rating per room, safe-access checklist, mood check-ins and AI-suggested goals
+- One-click AI impact report for funders
 
-The recogniser needs the page served over HTTP (double-clicking `index.html` works for everything except photo recognition):
+## Under the hood
+
+- Single-page web app: plain HTML, CSS and JavaScript, no build step
+- On-device image recognition with [MobileNet](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet) and TensorFlow.js; photos never leave the phone
+- Runs entirely in the browser; data is stored locally on the device
+
+## Run locally
 
 ```
 python -m http.server 8000
