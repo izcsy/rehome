@@ -6,6 +6,13 @@ ReHome helps residents let go of belongings at their own pace, matches everythin
 
 **Open the app:** https://izcsy.github.io/rehome/
 
+## What ReHome AI does
+
+1. **Spot:** recognises an item from one photo, on the phone
+2. **Ask:** asks gentle questions tailored to the item, and never pushes
+3. **Match:** finds the charity, neighbour or collector who needs it
+4. **Watch:** tells the caseworker who needs help today, and suggests the next step
+
 ## For residents · guided walkthrough
 
 - The resident's view, step by step, inside a phone: snap a photo, ReHome AI identifies it, three gentle questions, an AI suggestion, smart matching and collection booking
@@ -28,7 +35,7 @@ ReHome helps residents let go of belongings at their own pace, matches everythin
 
 ## Coordinate · comfortable collection
 
-- Daily AI briefing for caseworkers
+- "Needs you today" alerts with a one-click next step (call, visit, pickup)
 - Collections board: contactless, assisted or drop-off, AI route grouping, collector auto-assign, live status and confirmation
 - Household view with AI risk level, AI summary, clutter rating per room, safe-access checklist, mood check-ins and AI-suggested goals
 - One-click AI impact report for funders
